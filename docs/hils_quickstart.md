@@ -77,6 +77,8 @@ After the session: `env/start_hils_container.sh --remove` deletes the container.
 
 ## Borrowed board: flash PX4 and restore it afterwards (as done with the Pixhawk 1)
 
+The board's full specification and the restore log are in `hils_board.md`.
+
 - **Before flashing PX4:**
   - Save what the board runs and its parameters. On 2026-12-07 this was a pymavlink
     `PARAM_REQUEST_LIST` dump to `~/px4_work/hils_downloads/ardupilot_backup/pixhawk1_ardupilot_params.csv`
@@ -94,5 +96,5 @@ After the session: `env/start_hils_container.sh --remove` deletes the container.
 
   Remaining differences are expected only for values the board re-measures at boot (gyro offsets, ground
   pressure) and for devices that aren't connected.
-- **SD card:** PX4 leaves `log/`, `dataman` and `parameters_backup.bson` on it. ArduPilot ignores them (it uses
-  `APM/`).
+- **SD card:** PX4 leaves `log/`, `dataman`, `parameters_backup.bson` and `param_import_fail.*` on it. They were
+  deleted over MAVFTP (pymavlink `mavftp`) once the logs were downloaded, leaving only `APM/` as before.

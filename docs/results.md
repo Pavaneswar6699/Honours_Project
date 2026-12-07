@@ -287,7 +287,7 @@ completed 5/5 vs 5/5; runs used 5 vs 5
 
 ## 8. HILS on a real flight controller (Pixhawk 1, 2026-12-07)
 
-**Hardware and firmware.**
+**Hardware and firmware.** Full board record (identity, sensors, configuration, restore log): `hils_board.md`.
 - **Board:** a lab Pixhawk 1, FMUv3 class (STM32F427 rev 3, 168 MHz, 2 MB flash).
 - **Firmware:** it arrived running ArduCopter 4.7.3, and PX4 v1.15.4 was flashed for the tests. PX4 v1.15.4 has
   no official FMUv3 binary, so `px4_fmu-v3_default` was built from the same source tree as the SITL runs (99.2 %

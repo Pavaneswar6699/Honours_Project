@@ -1,0 +1,12 @@
+[INFO] [1796595101.959084863] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link dds, log -> logs/sils/fw_sih/run02.csv
+[INFO] [1796595101.959419751] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[INFO] [1796595127.894865299] [quad_waypoint_follower]: [  26.0s] phase WAIT -> PREARM
+[INFO] [1796595129.495671265] [quad_waypoint_follower]: [  27.6s] phase PREARM -> TAKEOFF
+[INFO] [1796595137.995361420] [quad_waypoint_follower]: [  36.1s] phase TAKEOFF -> ENGAGE
+[INFO] [1796595138.095639009] [quad_waypoint_follower]: [  36.2s] phase ENGAGE -> WAYPOINTS
+[INFO] [1796595157.445451583] [quad_waypoint_follower]: [  55.5s] waypoint 0 reached
+[INFO] [1796595173.795491702] [quad_waypoint_follower]: [  71.9s] waypoint 1 reached
+[INFO] [1796595197.645685751] [quad_waypoint_follower]: [  95.7s] waypoint 2 reached
+[INFO] [1796595212.745385489] [quad_waypoint_follower]: [ 110.8s] waypoint 3 reached
+[INFO] [1796595212.745955637] [quad_waypoint_follower]: [ 110.8s] phase WAYPOINTS -> FINISH
+[INFO] [1796595212.795882550] [quad_waypoint_follower]: finished, completed=True; wrote logs/sils/fw_sih/run02.csv

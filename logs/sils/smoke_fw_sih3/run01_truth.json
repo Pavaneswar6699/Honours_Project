@@ -1,0 +1,83 @@
+{
+  "run": "run01",
+  "ulog": "/home/prasad/px4_work/PX4-Autopilot/build/px4_sitl_default/rootfs/log/2026-12-06/21_37_54.ulg",
+  "ulog_started_s_before_node": 0.0,
+  "time_map": {
+    "a": 0.94,
+    "c_s": 10.052560198895032,
+    "fit_rms_m": Infinity
+  },
+  "truth_coverage_of_waypoints": 0.0,
+  "truth_valid": false,
+  "sim_fault": false,
+  "px4_events_after_arming_s": [
+    [
+      3.0,
+      "[failsafe] Failsafe activated"
+    ],
+    [
+      3.0,
+      "[commander] Disarmed by failsafe"
+    ]
+  ],
+  "frame_offset_est_minus_truth_m": [
+    0.1132540705100654,
+    -0.12450796313734434,
+    -0.2995533316652291
+  ],
+  "truth_stream_lag_s": 0.0,
+  "estimator_resets_during_waypoints": {
+    "xy": 0,
+    "z": 0
+  },
+  "completed": false,
+  "cross_track_true_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "cross_track_true_after_leg1_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "cross_track_est_after_leg1_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "altitude_err_true_after_leg1_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "altitude_err_est_after_leg1_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "est_error_horizontal_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "est_error_horizontal_uncompensated_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "est_error_vertical_m": {
+    "n": 0,
+    "mean_abs": null,
+    "rms": null,
+    "max_abs": null
+  },
+  "reach_events": []
+}

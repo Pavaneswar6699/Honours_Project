@@ -1,0 +1,111 @@
+{
+  "batch": "quad_wind5E",
+  "runs": 5,
+  "evaluated": 4,
+  "completed": 4,
+  "used": 4,
+  "truth_invalid_runs": [],
+  "sim_fault_runs": [],
+  "failed_runs": [],
+  "note": "mean/std over runs that completed AND have valid truth ('used'); *_true from simulator ground truth, *_est from PX4's estimate",
+  "cross_track_est_after_leg1_mean_abs_m": {
+    "mean": 0.22190768865985303,
+    "std": 0.013457299751563585,
+    "min": 0.20707970810210682,
+    "max": 0.2343570884459263,
+    "n": 4
+  },
+  "cross_track_true_after_leg1_mean_abs_m": {
+    "mean": 0.3171014031047379,
+    "std": 0.04384795308616479,
+    "min": 0.2755048366280503,
+    "max": 0.3641027547485232,
+    "n": 4
+  },
+  "cross_track_true_after_leg1_max_abs_m": {
+    "mean": 0.5803835335241905,
+    "std": 0.06989687339587618,
+    "min": 0.5154939779082159,
+    "max": 0.6436012258035522,
+    "n": 4
+  },
+  "altitude_err_est_after_leg1_mean_abs_m": {
+    "mean": 0.09787413367729822,
+    "std": 0.03863920324770207,
+    "min": 0.07033599999999984,
+    "max": 0.15509707317073151,
+    "n": 4
+  },
+  "altitude_err_true_after_leg1_mean_abs_m": {
+    "mean": 0.4363531621563014,
+    "std": 0.21407178663639648,
+    "min": 0.2400562905836234,
+    "max": 0.6568512437136856,
+    "n": 4
+  },
+  "altitude_err_true_after_leg1_max_abs_m": {
+    "mean": 0.6195492328943013,
+    "std": 0.17480891344465624,
+    "min": 0.4200839486489123,
+    "max": 0.7673738341983993,
+    "n": 4
+  },
+  "est_error_horizontal_mean_m": {
+    "mean": 0.22659481932263667,
+    "std": 0.03413463247454636,
+    "min": 0.1783620231632888,
+    "max": 0.2562596348822651,
+    "n": 4
+  },
+  "est_error_horizontal_max_m": {
+    "mean": 0.4586687905900166,
+    "std": 0.08433297520124898,
+    "min": 0.33503723665930446,
+    "max": 0.5181782723567817,
+    "n": 4
+  },
+  "est_error_horizontal_uncompensated_mean_m": {
+    "mean": 0.380018159613271,
+    "std": 0.0399112262629908,
+    "min": 0.3208798021030589,
+    "max": 0.4068048058094666,
+    "n": 4
+  },
+  "truth_stream_lag_s": {
+    "mean": 0.08750000000000036,
+    "std": 0.0050000000000000044,
+    "min": 0.08000000000000035,
+    "max": 0.09000000000000036,
+    "n": 4
+  },
+  "est_error_vertical_mean_abs_m": {
+    "mean": 0.4704917626866511,
+    "std": 0.19203704081793674,
+    "min": 0.24377185590060832,
+    "max": 0.6590646026457401,
+    "n": 4
+  },
+  "est_error_vertical_max_abs_m": {
+    "mean": 0.5988219305004625,
+    "std": 0.19590874265947744,
+    "min": 0.36972188540510853,
+    "max": 0.8005854948427542,
+    "n": 4
+  },
+  "reach_true_dist_h_max_m": {
+    "mean": 0.527581837664575,
+    "std": 0.07349741424696615,
+    "min": 0.4460914331318444,
+    "max": 0.6038937923938373,
+    "n": 4
+  },
+  "reach_true_dz_max_abs_m": {
+    "mean": 0.5290167501744614,
+    "std": 0.1941707874488822,
+    "min": 0.3326962988501112,
+    "max": 0.7539119860045203,
+    "n": 4
+  },
+  "time_fit_rms_m_worst": 0.025632529292437863,
+  "estimator_resets_any": false
+}

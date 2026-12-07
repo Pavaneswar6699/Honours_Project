@@ -1,0 +1,5 @@
+# local environments and caches (recreate with the README setup steps)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

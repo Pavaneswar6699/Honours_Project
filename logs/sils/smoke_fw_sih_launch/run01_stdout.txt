@@ -1,0 +1,6 @@
+[INFO] [1796593398.004555099] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link dds, log -> logs/sils/smoke_fw_sih_launch/run01.csv
+[INFO] [1796593398.004902847] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[INFO] [1796593423.840051385] [quad_waypoint_follower]: [  25.9s] phase WAIT -> PREARM
+[INFO] [1796593425.490383424] [quad_waypoint_follower]: [  27.5s] phase PREARM -> TAKEOFF
+[ERROR] [1796593605.539919705] [quad_waypoint_follower]: takeoff timeout (climbed -0.8 m)
+[INFO] [1796593605.540977442] [quad_waypoint_follower]: finished, completed=False; wrote logs/sils/smoke_fw_sih_launch/run01.csv

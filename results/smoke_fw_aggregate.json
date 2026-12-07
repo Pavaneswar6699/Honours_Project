@@ -1,0 +1,95 @@
+{
+  "runs": 1,
+  "completed_runs": 1,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": null,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 71.89993396399996,
+    "std": null,
+    "min": 71.89993396399996,
+    "max": 71.89993396399996
+  },
+  "xtrack_mean_m": {
+    "mean": 4.730777885952712,
+    "std": null,
+    "min": 4.730777885952712,
+    "max": 4.730777885952712
+  },
+  "xtrack_rms_m": {
+    "mean": 7.993018789308879,
+    "std": null,
+    "min": 7.993018789308879,
+    "max": 7.993018789308879
+  },
+  "xtrack_max_m": {
+    "mean": 29.6469,
+    "std": null,
+    "min": 29.6469,
+    "max": 29.6469
+  },
+  "alt_mean_m": {
+    "mean": 2.298774130737135,
+    "std": null,
+    "min": 2.298774130737135,
+    "max": 2.298774130737135
+  },
+  "alt_max_m": {
+    "mean": 15.4547,
+    "std": null,
+    "min": 15.4547,
+    "max": 15.4547
+  },
+  "hdg_mean_rad": {
+    "mean": 0.29448706536856745,
+    "std": null,
+    "min": 0.29448706536856745,
+    "max": 0.29448706536856745
+  },
+  "duration_s": {
+    "mean": 83.552,
+    "std": null,
+    "min": 83.552,
+    "max": 83.552
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 4.728159095920618,
+    "std": null,
+    "min": 4.728159095920618,
+    "max": 4.728159095920618
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.6469,
+    "std": null,
+    "min": 29.6469,
+    "max": 29.6469
+  },
+  "alt_mean_after1_m": {
+    "mean": 1.190199558985667,
+    "std": null,
+    "min": 1.190199558985667,
+    "max": 1.190199558985667
+  },
+  "alt_max_after1_m": {
+    "mean": 3.1157,
+    "std": null,
+    "min": 3.1157,
+    "max": 3.1157
+  },
+  "batch": "smoke_fw",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default (via make target)",
+    "link": "dds"
+  }
+}

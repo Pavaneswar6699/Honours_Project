@@ -1,0 +1,17 @@
+=== 01:40:24 smoke_fw_mavros: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 1 --link mavros
+    exit=1 completed 0 of 1 failures []
+=== 01:41:15 quad_wind0: --vehicle quadrotor --scenario experiments/sils/scenarios/quad_square.json -n 5
+    exit=0 completed 5 of 5 failures []
+=== 01:45:33 quad_wind5E: --vehicle quadrotor --scenario experiments/sils/scenarios/quad_square.json -n 5 --wind 5 0 0
+    exit=1 completed 4 of 5 failures []
+=== 01:53:40 quad_noise10: --vehicle quadrotor --scenario experiments/sils/scenarios/quad_square.json -n 5 --noise-scale 10
+    exit=0 completed 5 of 5 failures []
+=== 02:04:38 fw_wind0: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5
+    exit=0 completed 5 of 5 failures []
+=== 02:12:58 fw_inflight_wind5E: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5 --wind 5 0 0 --no-airspeed-in-flight
+    exit=0 completed 5 of 5 failures []
+=== 02:28:25 fw_inflight_noise10: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5 --noise-scale 10 --no-airspeed-in-flight
+    exit=0 completed 5 of 5 failures []
+=== 02:38:51 fw_mavros: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5 --link mavros
+    exit=0 completed 5 of 5 failures []
+=== 02:47:42 campaign done

@@ -1,0 +1,33 @@
+{
+  "scenario": "fw_rectangle_300x200",
+  "completed": true,
+  "n_waypoints": 4,
+  "landed": false,
+  "px4_data_lost_s": null,
+  "events": [
+    {
+      "wp_idx": 0,
+      "t_active_s": 11.650466017001236,
+      "t_reached_s": 37.950494647000596,
+      "pos_err_m": 29.748603326910725
+    },
+    {
+      "wp_idx": 1,
+      "t_active_s": 37.950494647000596,
+      "t_reached_s": 51.00059007300115,
+      "pos_err_m": 29.671391717492977
+    },
+    {
+      "wp_idx": 2,
+      "t_active_s": 51.00059007300115,
+      "t_reached_s": 70.25069657400127,
+      "pos_err_m": 29.94967646873849
+    },
+    {
+      "wp_idx": 3,
+      "t_active_s": 70.25069657400127,
+      "t_reached_s": 83.00050238299991,
+      "pos_err_m": 29.766874955565875
+    }
+  ]
+}

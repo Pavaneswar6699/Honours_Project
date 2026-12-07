@@ -1,0 +1,13 @@
+{
+  "name": "fw_rectangle_300x200",
+  "vehicle": "fixedwing",
+  "frame_note": "waypoints are [north_m, east_m, height_above_takeoff_point_m] in the PX4 local frame",
+  "guidance": "path",
+  "cruise_speed_mps": 15.0,
+  "takeoff_alt_m": 30.0,
+  "accept_radius_h_m": 30.0,
+  "accept_radius_v_m": 10.0,
+  "hold_s": 0.0,
+  "wp_timeout_s": 120.0,
+  "waypoints": [[300, 0, 40], [300, 200, 40], [0, 200, 40], [0, 0, 40]]
+}

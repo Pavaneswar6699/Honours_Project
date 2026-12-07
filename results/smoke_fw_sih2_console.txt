@@ -1,0 +1,142 @@
+=== smoke_fw_sih2: run 1/1 ===
+{'run': 'run01', 'completed': 0, 'waypoints_reached': 0, 'mission_time_s': nan, 'xtrack_mean_m': None, 'xtrack_rms_m': None, 'xtrack_max_m': None, 'alt_mean_m': None, 'alt_max_m': None, 'hdg_mean_rad': None, 'duration_s': 205.251, 'xtrack_mean_after1_m': None, 'xtrack_max_after1_m': None, 'alt_mean_after1_m': None, 'alt_max_after1_m': None, 'px4_data_lost': 0}
+/home/prasad/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+/home/prasad/Honours_Project/visualisations/plot_batch.py:65: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax2.legend(fontsize=8, frameon=False)
+wrote results/smoke_fw_sih2_overlay.png
+== smoke_fw_sih2
+  run01: 2026-12-06/20_26_13.ulg fit 39.155 m a=0.9400 cov 0.00 ok=False TRUTH-INVALID | xtrack>1 est   nan true   nan | alt>1 true   nan (max   nan) | est err h   nan (max   nan) z   nan (max   nan)
+{
+ "batch": "smoke_fw_sih2",
+ "runs": 1,
+ "evaluated": 1,
+ "completed": 0,
+ "used": 0,
+ "truth_invalid_runs": [
+  "run01"
+ ],
+ "sim_fault_runs": [],
+ "failed_runs": [
+  "run01"
+ ],
+ "cross_track_est_after_leg1_mean_abs_m": null,
+ "cross_track_true_after_leg1_mean_abs_m": null,
+ "cross_track_true_after_leg1_max_abs_m": null,
+ "altitude_err_est_after_leg1_mean_abs_m": null,
+ "altitude_err_true_after_leg1_mean_abs_m": null,
+ "altitude_err_true_after_leg1_max_abs_m": null,
+ "est_error_horizontal_mean_m": null,
+ "est_error_horizontal_max_m": null,
+ "est_error_horizontal_uncompensated_mean_m": null,
+ "truth_stream_lag_s": null,
+ "est_error_vertical_mean_abs_m": null,
+ "est_error_vertical_max_abs_m": null,
+ "reach_true_dist_h_max_m": null,
+ "reach_true_dz_max_abs_m": null,
+ "time_fit_rms_m_worst": 39.15469530270225,
+ "estimator_resets_any": false
+}
+{
+  "runs": 1,
+  "completed_runs": 0,
+  "waypoints_reached": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "mission_time_s": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_rms_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "hdg_mean_rad": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "duration_s": {
+    "mean": 205.251,
+    "std": null,
+    "min": 205.251,
+    "max": 205.251
+  },
+  "xtrack_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "smoke_fw_sih2",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "none (PX4 SIH internal dynamics)",
+    "link": "dds",
+    "sim": "sih",
+    "px4_target": "sihsim_airplane"
+  }
+}

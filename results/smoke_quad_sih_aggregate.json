@@ -1,0 +1,103 @@
+{
+  "runs": 1,
+  "completed_runs": 1,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": null,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 23.999974390000716,
+    "std": null,
+    "min": 23.999974390000716,
+    "max": 23.999974390000716
+  },
+  "xtrack_mean_m": {
+    "mean": 0.21536979166666667,
+    "std": null,
+    "min": 0.21536979166666667,
+    "max": 0.21536979166666667
+  },
+  "xtrack_rms_m": {
+    "mean": 0.24873528696018718,
+    "std": null,
+    "min": 0.24873528696018718,
+    "max": 0.24873528696018718
+  },
+  "xtrack_max_m": {
+    "mean": 0.4791,
+    "std": null,
+    "min": 0.4791,
+    "max": 0.4791
+  },
+  "alt_mean_m": {
+    "mean": 0.08298958333333334,
+    "std": null,
+    "min": 0.08298958333333334,
+    "max": 0.08298958333333334
+  },
+  "alt_max_m": {
+    "mean": 0.2508,
+    "std": null,
+    "min": 0.2508,
+    "max": 0.2508
+  },
+  "hdg_mean_rad": {
+    "mean": 0.20122874999999998,
+    "std": null,
+    "min": 0.20122874999999998,
+    "max": 0.20122874999999998
+  },
+  "duration_s": {
+    "mean": 85.901,
+    "std": null,
+    "min": 85.901,
+    "max": 85.901
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 0.22984724409448817,
+    "std": null,
+    "min": 0.22984724409448817,
+    "max": 0.22984724409448817
+  },
+  "xtrack_max_after1_m": {
+    "mean": 0.4791,
+    "std": null,
+    "min": 0.4791,
+    "max": 0.4791
+  },
+  "alt_mean_after1_m": {
+    "mean": 0.07045958005249343,
+    "std": null,
+    "min": 0.07045958005249343,
+    "max": 0.07045958005249343
+  },
+  "alt_max_after1_m": {
+    "mean": 0.2508,
+    "std": null,
+    "min": 0.2508,
+    "max": 0.2508
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "smoke_quad_sih",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/quad_square.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "none (PX4 SIH internal dynamics)",
+    "link": "dds",
+    "sim": "sih",
+    "px4_target": "sihsim_quadx"
+  }
+}

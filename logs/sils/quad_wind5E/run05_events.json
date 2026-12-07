@@ -1,0 +1,8 @@
+{
+  "scenario": "quad_square_10m",
+  "completed": false,
+  "n_waypoints": 4,
+  "landed": false,
+  "px4_data_lost_s": null,
+  "events": []
+}

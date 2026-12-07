@@ -1,0 +1,2 @@
+run,completed,waypoints_reached,mission_time_s,xtrack_mean_m,xtrack_rms_m,xtrack_max_m,alt_mean_m,alt_max_m,hdg_mean_rad,duration_s,xtrack_mean_after1_m,xtrack_max_after1_m,alt_mean_after1_m,alt_max_after1_m
+run01,1,4,16.90021909999996,0.22382514792899408,0.26623424980499927,0.508,0.22226242603550297,0.4875,0.3230062130177515,116.701,0.22052954545454545,0.508,0.20145045454545454,0.4875

@@ -1,0 +1,4 @@
+[INFO] [1796587843.253028835] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link mavros, log -> logs/sils/smoke_fw_mavros/run01.csv
+[INFO] [1796587843.253350937] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[ERROR] [1796587873.239484210] [quad_waypoint_follower]: no PX4 data after 30 s; is SITL + MicroXRCEAgent running?
+[INFO] [1796587873.240533187] [quad_waypoint_follower]: finished, completed=False; wrote logs/sils/smoke_fw_mavros/run01.csv

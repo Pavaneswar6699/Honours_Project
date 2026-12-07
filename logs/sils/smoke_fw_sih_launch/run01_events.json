@@ -1,0 +1,8 @@
+{
+  "scenario": "fw_rectangle_300x200",
+  "completed": false,
+  "n_waypoints": 4,
+  "landed": false,
+  "px4_data_lost_s": null,
+  "events": []
+}

@@ -1,0 +1,5 @@
+=== 03:39:28 fw_sih: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5 --sim sih
+    exit=0 completed 5 of 5 failures []
+=== 03:49:46 quad_wind5E_baro: --vehicle quadrotor --scenario experiments/sils/scenarios/quad_square.json -n 5 --wind 5 0 0 --param EKF2_HGT_REF=0
+    exit=0 completed 5 of 5 failures []
+=== 03:58:30 part3 done

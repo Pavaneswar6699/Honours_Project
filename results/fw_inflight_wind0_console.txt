@@ -1,0 +1,234 @@
+=== fw_inflight_wind0: run 1/5 ===
+{'run': 'run01', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 106.35, 'xtrack_mean_m': 2.988, 'xtrack_rms_m': 7.057, 'xtrack_max_m': 29.988, 'alt_mean_m': 2.285, 'alt_max_m': 15.435, 'hdg_mean_rad': 0.22, 'duration_s': 117.952, 'xtrack_mean_after1_m': 2.417, 'xtrack_max_after1_m': 29.988, 'alt_mean_after1_m': 1.297, 'alt_max_after1_m': 2.551, 'px4_data_lost': 0}
+=== fw_inflight_wind0: run 2/5 ===
+{'run': 'run02', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 103.8, 'xtrack_mean_m': 3.035, 'xtrack_rms_m': 7.111, 'xtrack_max_m': 29.913, 'alt_mean_m': 2.278, 'alt_max_m': 15.466, 'hdg_mean_rad': 0.223, 'duration_s': 115.502, 'xtrack_mean_after1_m': 2.582, 'xtrack_max_after1_m': 29.913, 'alt_mean_after1_m': 1.293, 'alt_max_after1_m': 2.307, 'px4_data_lost': 0}
+=== fw_inflight_wind0: run 3/5 ===
+{'run': 'run03', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 103.5, 'xtrack_mean_m': 3.022, 'xtrack_rms_m': 7.083, 'xtrack_max_m': 29.687, 'alt_mean_m': 2.343, 'alt_max_m': 15.431, 'hdg_mean_rad': 0.222, 'duration_s': 115.152, 'xtrack_mean_after1_m': 2.524, 'xtrack_max_after1_m': 29.687, 'alt_mean_after1_m': 1.375, 'alt_max_after1_m': 2.576, 'px4_data_lost': 0}
+=== fw_inflight_wind0: run 4/5 ===
+{'run': 'run04', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 104.8, 'xtrack_mean_m': 2.985, 'xtrack_rms_m': 7.099, 'xtrack_max_m': 29.915, 'alt_mean_m': 2.381, 'alt_max_m': 15.452, 'hdg_mean_rad': 0.224, 'duration_s': 116.502, 'xtrack_mean_after1_m': 2.488, 'xtrack_max_after1_m': 29.915, 'alt_mean_after1_m': 1.446, 'alt_max_after1_m': 2.522, 'px4_data_lost': 0}
+=== fw_inflight_wind0: run 5/5 ===
+{'run': 'run05', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 106.25, 'xtrack_mean_m': 2.93, 'xtrack_rms_m': 7.042, 'xtrack_max_m': 29.87, 'alt_mean_m': 2.299, 'alt_max_m': 15.505, 'hdg_mean_rad': 0.216, 'duration_s': 117.902, 'xtrack_mean_after1_m': 2.382, 'xtrack_max_after1_m': 29.87, 'alt_mean_after1_m': 1.28, 'alt_max_after1_m': 2.401, 'px4_data_lost': 0}
+/home/prasad/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+wrote results/fw_inflight_wind0_overlay.png
+== fw_inflight_wind0
+  run01: 2026-12-06/21_55_56.ulg fit 0.052 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 2.417 true 2.536 | alt>1 true 1.191 (max 2.368) | est err h 0.350 (max 0.644) z 0.130 (max 0.434)
+  run02: 2026-12-06/21_58_10.ulg fit 0.043 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 2.583 true 2.690 | alt>1 true 0.794 (max 1.732) | est err h 0.362 (max 0.661) z 0.468 (max 0.851)
+  run03: 2026-12-06/22_00_22.ulg fit 0.073 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 2.525 true 2.713 | alt>1 true 0.822 (max 2.373) | est err h 0.363 (max 0.775) z 0.442 (max 1.104)
+  run04: 2026-12-06/22_02_33.ulg fit 0.056 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 2.488 true 2.643 | alt>1 true 1.094 (max 2.089) | est err h 0.358 (max 0.651) z 0.294 (max 0.619)
+  run05: 2026-12-06/22_04_46.ulg fit 0.096 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 2.382 true 2.531 | alt>1 true 1.240 (max 2.310) | est err h 0.359 (max 0.634) z 0.122 (max 0.549)
+{
+ "batch": "fw_inflight_wind0",
+ "runs": 5,
+ "evaluated": 5,
+ "completed": 5,
+ "used": 5,
+ "truth_invalid_runs": [],
+ "sim_fault_runs": [],
+ "failed_runs": [],
+ "cross_track_est_after_leg1_mean_abs_m": {
+  "mean": 2.479247669703427,
+  "std": 0.08075818217146263,
+  "min": 2.382498147940713,
+  "max": 2.582890892803427,
+  "n": 5
+ },
+ "cross_track_true_after_leg1_mean_abs_m": {
+  "mean": 2.622883784412958,
+  "std": 0.08532200749096137,
+  "min": 2.5313630709609236,
+  "max": 2.713405272133564,
+  "n": 5
+ },
+ "cross_track_true_after_leg1_max_abs_m": {
+  "mean": 29.8437299485999,
+  "std": 0.1656436700221148,
+  "min": 29.632277338389944,
+  "max": 30.023971678063003,
+  "n": 5
+ },
+ "altitude_err_est_after_leg1_mean_abs_m": {
+  "mean": 1.3379728499510513,
+  "std": 0.07082072405956497,
+  "min": 1.279549029126211,
+  "max": 1.4456439265536711,
+  "n": 5
+ },
+ "altitude_err_true_after_leg1_mean_abs_m": {
+  "mean": 1.028372907938612,
+  "std": 0.20817510905009767,
+  "min": 0.7937270994897848,
+  "max": 1.2400824222987734,
+  "n": 5
+ },
+ "altitude_err_true_after_leg1_max_abs_m": {
+  "mean": 2.174671801390322,
+  "std": 0.2730098782091233,
+  "min": 1.7323299447846665,
+  "max": 2.3732123111431633,
+  "n": 5
+ },
+ "est_error_horizontal_mean_m": {
+  "mean": 0.3582833327118659,
+  "std": 0.005280228032867553,
+  "min": 0.3496176756809052,
+  "max": 0.36260748507352814,
+  "n": 5
+ },
+ "est_error_horizontal_max_m": {
+  "mean": 0.6730407619280453,
+  "std": 0.05791747965289783,
+  "min": 0.6343931316176015,
+  "max": 0.7751498827348416,
+  "n": 5
+ },
+ "est_error_horizontal_uncompensated_mean_m": {
+  "mean": 0.9288003117741072,
+  "std": 0.027213922731694606,
+  "min": 0.8942065000168653,
+  "max": 0.9595097731064968,
+  "n": 5
+ },
+ "truth_stream_lag_s": {
+  "mean": 0.09000000000000036,
+  "std": 0.0,
+  "min": 0.09000000000000036,
+  "max": 0.09000000000000036,
+  "n": 5
+ },
+ "est_error_vertical_mean_abs_m": {
+  "mean": 0.2912073771303055,
+  "std": 0.1648836860947186,
+  "min": 0.12153824836486964,
+  "max": 0.46813709666552944,
+  "n": 5
+ },
+ "est_error_vertical_max_abs_m": {
+  "mean": 0.7116479106386251,
+  "std": 0.2670461960774566,
+  "min": 0.43447020031122463,
+  "max": 1.1042181981016839,
+  "n": 5
+ },
+ "reach_true_dist_h_max_m": {
+  "mean": 29.886923183940013,
+  "std": 0.15486983198078327,
+  "min": 29.636666419092638,
+  "max": 30.038342417173446,
+  "n": 5
+ },
+ "reach_true_dz_max_abs_m": {
+  "mean": 1.9124826219445552,
+  "std": 0.292578532674931,
+  "min": 1.6360841363869554,
+  "max": 2.352478460120686,
+  "n": 5
+ },
+ "time_fit_rms_m_worst": 0.0956905179816,
+ "estimator_resets_any": false
+}
+{
+  "runs": 5,
+  "completed_runs": 5,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": 0.0,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 104.9398729319997,
+    "std": 1.332016961153859,
+    "min": 103.50001384499956,
+    "max": 106.34993714899974
+  },
+  "xtrack_mean_m": {
+    "mean": 2.9920542867390245,
+    "std": 0.04101917796576992,
+    "min": 2.9296430117647057,
+    "max": 3.0352176782273603
+  },
+  "xtrack_rms_m": {
+    "mean": 7.0783352572732525,
+    "std": 0.02879256997846861,
+    "min": 7.042011081480163,
+    "max": 7.111352418080387
+  },
+  "xtrack_max_m": {
+    "mean": 29.874720000000003,
+    "std": 0.1130651670498034,
+    "min": 29.687,
+    "max": 29.9876
+  },
+  "alt_mean_m": {
+    "mean": 2.3168988337096694,
+    "std": 0.04365656828913822,
+    "min": 2.277615944123314,
+    "max": 2.3806534828244272
+  },
+  "alt_max_m": {
+    "mean": 15.45784,
+    "std": 0.029796191031741064,
+    "min": 15.4314,
+    "max": 15.505
+  },
+  "hdg_mean_rad": {
+    "mean": 0.22080555185438838,
+    "std": 0.0033225660475184396,
+    "min": 0.21556983529411763,
+    "max": 0.22364775763358777
+  },
+  "duration_s": {
+    "mean": 116.602,
+    "std": 1.3071916462401378,
+    "min": 115.152,
+    "max": 117.952
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 2.47832930156828,
+    "std": 0.0807810233928944,
+    "min": 2.38156414701803,
+    "max": 2.581987634024303
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.874720000000003,
+    "std": 0.1130651670498034,
+    "min": 29.687,
+    "max": 29.9876
+  },
+  "alt_mean_after1_m": {
+    "mean": 1.3379804753835973,
+    "std": 0.07081233667783453,
+    "min": 1.279547364771151,
+    "max": 1.445615183615819
+  },
+  "alt_max_after1_m": {
+    "mean": 2.47148,
+    "std": 0.11369807386231304,
+    "min": 2.3071,
+    "max": 2.5756
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "fw_inflight_wind0",
+  "requested_runs": 5,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": {
+      "FW_USE_AIRSPD": 0
+    },
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default (via make target)",
+    "link": "dds",
+    "sim": "gz",
+    "px4_target": "gz_rc_cessna"
+  }
+}

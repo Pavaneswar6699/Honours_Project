@@ -1,0 +1,101 @@
+{
+  "runs": 5,
+  "completed_runs": 5,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": 0.0,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 71.2098749012006,
+    "std": 0.34716160992524336,
+    "min": 70.69979427600083,
+    "max": 71.5998447969996
+  },
+  "xtrack_mean_m": {
+    "mean": 4.653818227937101,
+    "std": 0.10023087803087319,
+    "min": 4.523912360335196,
+    "max": 4.774406952247191
+  },
+  "xtrack_rms_m": {
+    "mean": 7.733989049655021,
+    "std": 0.12148301714992789,
+    "min": 7.593831033227519,
+    "max": 7.877798004184936
+  },
+  "xtrack_max_m": {
+    "mean": 29.847140000000003,
+    "std": 0.15966053989636866,
+    "min": 29.5959,
+    "max": 29.9839
+  },
+  "alt_mean_m": {
+    "mean": 2.1256610802543716,
+    "std": 0.2197140498289424,
+    "min": 1.906225035161744,
+    "max": 2.431265572625698
+  },
+  "alt_max_m": {
+    "mean": 14.724700000000002,
+    "std": 0.3274586996859299,
+    "min": 14.1401,
+    "max": 14.9022
+  },
+  "hdg_mean_rad": {
+    "mean": 0.2857015911367976,
+    "std": 0.003342025285637161,
+    "min": 0.28173804809052333,
+    "max": 0.29072078651685396
+  },
+  "duration_s": {
+    "mean": 83.37219999999999,
+    "std": 0.2777862487597251,
+    "min": 83.102,
+    "max": 83.703
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 4.815750580535786,
+    "std": 0.0867477020055859,
+    "min": 4.675586827661911,
+    "max": 4.906631450719822
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.847140000000003,
+    "std": 0.15966053989636866,
+    "min": 29.5959,
+    "max": 29.9839
+  },
+  "alt_mean_after1_m": {
+    "mean": 1.0248317026280902,
+    "std": 0.33050593204872575,
+    "min": 0.7155695364238411,
+    "max": 1.4748418221734356
+  },
+  "alt_max_after1_m": {
+    "mean": 2.74984,
+    "std": 0.35431796877945665,
+    "min": 2.2188,
+    "max": 3.162
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "fw_mavros",
+  "requested_runs": 5,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default (via make target)",
+    "link": "mavros"
+  }
+}

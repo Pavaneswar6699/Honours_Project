@@ -1,0 +1,12 @@
+[INFO] [1796591663.565290776] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link mavros, log -> logs/sils/fw_mavros/run04.csv
+[INFO] [1796591663.565592776] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[INFO] [1796591664.601585137] [quad_waypoint_follower]: [   1.1s] phase WAIT -> PREARM
+[INFO] [1796591665.451824690] [quad_waypoint_follower]: [   1.9s] phase PREARM -> TAKEOFF
+[INFO] [1796591675.101735920] [quad_waypoint_follower]: [  11.6s] phase TAKEOFF -> ENGAGE
+[INFO] [1796591675.551825077] [quad_waypoint_follower]: [  12.0s] phase ENGAGE -> WAYPOINTS
+[INFO] [1796591701.352168030] [quad_waypoint_follower]: [  37.8s] waypoint 0 reached
+[INFO] [1796591714.451851352] [quad_waypoint_follower]: [  50.9s] waypoint 1 reached
+[INFO] [1796591733.801881033] [quad_waypoint_follower]: [  70.3s] waypoint 2 reached
+[INFO] [1796591746.651729981] [quad_waypoint_follower]: [  83.1s] waypoint 3 reached
+[INFO] [1796591746.652401154] [quad_waypoint_follower]: [  83.1s] phase WAYPOINTS -> FINISH
+[INFO] [1796591746.702872976] [quad_waypoint_follower]: finished, completed=True; wrote logs/sils/fw_mavros/run04.csv

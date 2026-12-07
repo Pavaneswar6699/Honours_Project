@@ -1,0 +1,232 @@
+=== fw_mavros: run 1/5 ===
+{'run': 'run01', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 71.2, 'xtrack_mean_m': 4.774, 'xtrack_rms_m': 7.878, 'xtrack_max_m': 29.966, 'alt_mean_m': 2.012, 'alt_max_m': 14.856, 'hdg_mean_rad': 0.291, 'duration_s': 83.102, 'xtrack_mean_after1_m': 4.907, 'xtrack_max_after1_m': 29.966, 'alt_mean_after1_m': 0.8, 'alt_max_after1_m': 2.673, 'px4_data_lost': 0}
+=== fw_mavros: run 2/5 ===
+{'run': 'run02', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 71.45, 'xtrack_mean_m': 4.716, 'xtrack_rms_m': 7.841, 'xtrack_max_m': 29.79, 'alt_mean_m': 2.002, 'alt_max_m': 14.14, 'hdg_mean_rad': 0.286, 'duration_s': 83.352, 'xtrack_mean_after1_m': 4.803, 'xtrack_max_after1_m': 29.79, 'alt_mean_after1_m': 0.861, 'alt_max_after1_m': 2.736, 'px4_data_lost': 0}
+=== fw_mavros: run 3/5 ===
+{'run': 'run03', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 71.6, 'xtrack_mean_m': 4.524, 'xtrack_rms_m': 7.654, 'xtrack_max_m': 29.984, 'alt_mean_m': 2.431, 'alt_max_m': 14.876, 'hdg_mean_rad': 0.284, 'duration_s': 83.602, 'xtrack_mean_after1_m': 4.676, 'xtrack_max_after1_m': 29.984, 'alt_mean_after1_m': 1.475, 'alt_max_after1_m': 3.162, 'px4_data_lost': 0}
+=== fw_mavros: run 4/5 ===
+{'run': 'run04', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 71.1, 'xtrack_mean_m': 4.669, 'xtrack_rms_m': 7.703, 'xtrack_max_m': 29.596, 'alt_mean_m': 1.906, 'alt_max_m': 14.902, 'hdg_mean_rad': 0.286, 'duration_s': 83.102, 'xtrack_mean_after1_m': 4.839, 'xtrack_max_after1_m': 29.596, 'alt_mean_after1_m': 0.716, 'alt_max_after1_m': 2.219, 'px4_data_lost': 0}
+=== fw_mavros: run 5/5 ===
+{'run': 'run05', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 70.7, 'xtrack_mean_m': 4.586, 'xtrack_rms_m': 7.594, 'xtrack_max_m': 29.9, 'alt_mean_m': 2.278, 'alt_max_m': 14.849, 'hdg_mean_rad': 0.282, 'duration_s': 83.703, 'xtrack_mean_after1_m': 4.854, 'xtrack_max_after1_m': 29.9, 'alt_mean_after1_m': 1.273, 'alt_max_after1_m': 2.96, 'px4_data_lost': 0}
+/home/prasad/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+wrote results/fw_mavros_overlay.png
+== fw_mavros
+  run01: 2026-12-06/21_08_58.ulg fit 0.160 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 4.908 true 4.992 | alt>1 true 0.496 (max 2.280) | est err h 0.355 (max 0.790) z 0.292 (max 0.507)
+  run02: 2026-12-06/21_10_43.ulg fit 0.198 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 4.804 true 4.875 | alt>1 true 0.459 (max 2.182) | est err h 0.360 (max 0.774) z 0.457 (max 0.688)
+  run03: 2026-12-06/21_12_27.ulg fit 0.412 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 4.677 true 4.754 | alt>1 true 1.774 (max 3.390) | est err h 0.315 (max 0.644) z 0.243 (max 0.670)
+  run04: 2026-12-06/21_14_12.ulg fit 0.840 m a=0.9910 cov 1.00 ok=True TRUTH-INVALID | xtrack>1 est 4.841 true 4.937 | alt>1 true 0.360 (max 1.526) | est err h 0.395 (max 0.862) z 0.502 (max 0.812)
+  run05: 2026-12-06/21_15_56.ulg fit 0.189 m a=0.9910 cov 1.00 ok=True | xtrack>1 est 4.856 true 4.936 | alt>1 true 1.122 (max 2.913) | est err h 0.389 (max 0.783) z 0.238 (max 0.765)
+{
+ "batch": "fw_mavros",
+ "runs": 5,
+ "evaluated": 5,
+ "completed": 5,
+ "used": 4,
+ "truth_invalid_runs": [
+  "run04"
+ ],
+ "sim_fault_runs": [],
+ "failed_runs": [],
+ "cross_track_est_after_leg1_mean_abs_m": {
+  "mean": 4.811229846342742,
+  "std": 0.0990669985853485,
+  "min": 4.6768729962982265,
+  "max": 4.908094768411384,
+  "n": 4
+ },
+ "cross_track_true_after_leg1_mean_abs_m": {
+  "mean": 4.8893370744718645,
+  "std": 0.1018601051808666,
+  "min": 4.75428684219118,
+  "max": 4.991770500104094,
+  "n": 4
+ },
+ "cross_track_true_after_leg1_max_abs_m": {
+  "mean": 29.9709188050818,
+  "std": 0.09740717231744282,
+  "min": 29.85840093073045,
+  "max": 30.09624310579902,
+  "n": 4
+ },
+ "altitude_err_est_after_leg1_mean_abs_m": {
+  "mean": 1.1021672942695935,
+  "std": 0.325278883372251,
+  "min": 0.8002805094130683,
+  "max": 1.4748759604829846,
+  "n": 4
+ },
+ "altitude_err_true_after_leg1_mean_abs_m": {
+  "mean": 0.962633571436498,
+  "std": 0.6203722138706799,
+  "min": 0.45936832181419945,
+  "max": 1.7737076023692449,
+  "n": 4
+ },
+ "altitude_err_true_after_leg1_max_abs_m": {
+  "mean": 2.6911457528376843,
+  "std": 0.5677053066113639,
+  "min": 2.181515679046292,
+  "max": 3.390232197961481,
+  "n": 4
+ },
+ "est_error_horizontal_mean_m": {
+  "mean": 0.35458616150345723,
+  "std": 0.030455498462464807,
+  "min": 0.3146381459886407,
+  "max": 0.3886408044213662,
+  "n": 4
+ },
+ "est_error_horizontal_max_m": {
+  "mean": 0.7477101058556762,
+  "std": 0.06944572672829838,
+  "min": 0.6439615143713826,
+  "max": 0.7895758348473615,
+  "n": 4
+ },
+ "est_error_horizontal_uncompensated_mean_m": {
+  "mean": 1.3647597322143192,
+  "std": 0.018339626994051724,
+  "min": 1.33993786489223,
+  "max": 1.3825140979563464,
+  "n": 4
+ },
+ "truth_stream_lag_s": {
+  "mean": 0.09000000000000036,
+  "std": 0.0,
+  "min": 0.09000000000000036,
+  "max": 0.09000000000000036,
+  "n": 4
+ },
+ "est_error_vertical_mean_abs_m": {
+  "mean": 0.30756500185004565,
+  "std": 0.10235006688326209,
+  "min": 0.23845790175858428,
+  "max": 0.4566930255447513,
+  "n": 4
+ },
+ "est_error_vertical_max_abs_m": {
+  "mean": 0.6573591217618855,
+  "std": 0.10855992491390631,
+  "min": 0.5067986985406705,
+  "max": 0.7650778304338459,
+  "n": 4
+ },
+ "reach_true_dist_h_max_m": {
+  "mean": 29.99737078261537,
+  "std": 0.09775118369347462,
+  "min": 29.881836625085437,
+  "max": 30.120318673077126,
+  "n": 4
+ },
+ "reach_true_dz_max_abs_m": {
+  "mean": 2.019669026918635,
+  "std": 0.43781073923876146,
+  "min": 1.6097353882981196,
+  "max": 2.5424912282545336,
+  "n": 4
+ },
+ "time_fit_rms_m_worst": 0.8396290753646345,
+ "estimator_resets_any": false
+}
+{
+  "runs": 5,
+  "completed_runs": 5,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": 0.0,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 71.2098749012006,
+    "std": 0.34716160992524336,
+    "min": 70.69979427600083,
+    "max": 71.5998447969996
+  },
+  "xtrack_mean_m": {
+    "mean": 4.653818227937101,
+    "std": 0.10023087803087319,
+    "min": 4.523912360335196,
+    "max": 4.774406952247191
+  },
+  "xtrack_rms_m": {
+    "mean": 7.733989049655021,
+    "std": 0.12148301714992789,
+    "min": 7.593831033227519,
+    "max": 7.877798004184936
+  },
+  "xtrack_max_m": {
+    "mean": 29.847140000000003,
+    "std": 0.15966053989636866,
+    "min": 29.5959,
+    "max": 29.9839
+  },
+  "alt_mean_m": {
+    "mean": 2.1256610802543716,
+    "std": 0.2197140498289424,
+    "min": 1.906225035161744,
+    "max": 2.431265572625698
+  },
+  "alt_max_m": {
+    "mean": 14.724700000000002,
+    "std": 0.3274586996859299,
+    "min": 14.1401,
+    "max": 14.9022
+  },
+  "hdg_mean_rad": {
+    "mean": 0.2857015911367976,
+    "std": 0.003342025285637161,
+    "min": 0.28173804809052333,
+    "max": 0.29072078651685396
+  },
+  "duration_s": {
+    "mean": 83.37219999999999,
+    "std": 0.2777862487597251,
+    "min": 83.102,
+    "max": 83.703
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 4.815750580535786,
+    "std": 0.0867477020055859,
+    "min": 4.675586827661911,
+    "max": 4.906631450719822
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.847140000000003,
+    "std": 0.15966053989636866,
+    "min": 29.5959,
+    "max": 29.9839
+  },
+  "alt_mean_after1_m": {
+    "mean": 1.0248317026280902,
+    "std": 0.33050593204872575,
+    "min": 0.7155695364238411,
+    "max": 1.4748418221734356
+  },
+  "alt_max_after1_m": {
+    "mean": 2.74984,
+    "std": 0.35431796877945665,
+    "min": 2.2188,
+    "max": 3.162
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "fw_mavros",
+  "requested_runs": 5,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default (via make target)",
+    "link": "mavros"
+  }
+}

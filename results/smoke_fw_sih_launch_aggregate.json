@@ -1,0 +1,105 @@
+{
+  "runs": 1,
+  "completed_runs": 0,
+  "waypoints_reached": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "mission_time_s": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_rms_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "hdg_mean_rad": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "duration_s": {
+    "mean": 207.501,
+    "std": null,
+    "min": 207.501,
+    "max": 207.501
+  },
+  "xtrack_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "smoke_fw_sih_launch",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {
+      "RWTO_TKOFF": "0"
+    },
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "none (PX4 SIH internal dynamics)",
+    "link": "dds",
+    "sim": "sih",
+    "px4_target": "sihsim_airplane"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "runs": 1,
+  "completed_runs": 1,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": null,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 34.000267280000116,
+    "std": null,
+    "min": 34.000267280000116,
+    "max": 34.000267280000116
+  },
+  "xtrack_mean_m": {
+    "mean": 0.1954348529411765,
+    "std": null,
+    "min": 0.1954348529411765,
+    "max": 0.1954348529411765
+  },
+  "xtrack_rms_m": {
+    "mean": 0.2619694603608686,
+    "std": null,
+    "min": 0.2619694603608686,
+    "max": 0.2619694603608686
+  },
+  "xtrack_max_m": {
+    "mean": 0.6904,
+    "std": null,
+    "min": 0.6904,
+    "max": 0.6904
+  },
+  "alt_mean_m": {
+    "mean": 0.48540382352941175,
+    "std": null,
+    "min": 0.48540382352941175,
+    "max": 0.48540382352941175
+  },
+  "alt_max_m": {
+    "mean": 0.9019,
+    "std": null,
+    "min": 0.9019,
+    "max": 0.9019
+  },
+  "hdg_mean_rad": {
+    "mean": 0.17681926470588236,
+    "std": null,
+    "min": 0.17681926470588236,
+    "max": 0.17681926470588236
+  },
+  "duration_s": {
+    "mean": 55.402,
+    "std": null,
+    "min": 55.402,
+    "max": 55.402
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 0.26760327272727275,
+    "std": null,
+    "min": 0.26760327272727275,
+    "max": 0.26760327272727275
+  },
+  "xtrack_max_after1_m": {
+    "mean": 0.5528,
+    "std": null,
+    "min": 0.5528,
+    "max": 0.5528
+  },
+  "alt_mean_after1_m": {
+    "mean": 0.26199745454545453,
+    "std": null,
+    "min": 0.26199745454545453,
+    "max": 0.26199745454545453
+  },
+  "alt_max_after1_m": {
+    "mean": 0.3921,
+    "std": null,
+    "min": 0.3921,
+    "max": 0.3921
+  },
+  "batch": "dbg_quad_wind_noise",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/quad_square.json",
+    "wind_enu_mps": [
+      5.0,
+      0.0,
+      0.0
+    ],
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": 10.0,
+    "noise_values_scaled": 13,
+    "world": "PX4 default.sdf + <wind>",
+    "link": "dds"
+  }
+}

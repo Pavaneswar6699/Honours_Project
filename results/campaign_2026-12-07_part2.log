@@ -1,0 +1,5 @@
+=== 03:16:59 quad_sih: --vehicle quadrotor --scenario experiments/sils/scenarios/quad_square.json -n 5 --sim sih
+    exit=0 completed 5 of 5 failures []
+=== 03:25:48 fw_inflight_wind0: --vehicle fixedwing --scenario experiments/sils/scenarios/fw_rectangle.json -n 5 --no-airspeed-in-flight
+    exit=0 completed 5 of 5 failures []
+=== 03:36:54 part2 done

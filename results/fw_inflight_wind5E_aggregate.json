@@ -1,0 +1,107 @@
+{
+  "runs": 5,
+  "completed_runs": 5,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": 0.0,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 134.72010521500016,
+    "std": 14.919778503411965,
+    "min": 116.49979473900021,
+    "max": 147.35009386599995
+  },
+  "xtrack_mean_m": {
+    "mean": 5.46329868226856,
+    "std": 0.3315174999939022,
+    "min": 5.1600717000339325,
+    "max": 5.864612660944206
+  },
+  "xtrack_rms_m": {
+    "mean": 8.510279244875031,
+    "std": 0.3445753652875913,
+    "min": 8.216366793741857,
+    "max": 8.932354805646314
+  },
+  "xtrack_max_m": {
+    "mean": 37.53938,
+    "std": 0.2107966128760125,
+    "min": 37.3438,
+    "max": 37.846
+  },
+  "alt_mean_m": {
+    "mean": 2.5934618188979686,
+    "std": 0.08831678622605753,
+    "min": 2.504980439330544,
+    "max": 2.7187810994231425
+  },
+  "alt_max_m": {
+    "mean": 19.5132,
+    "std": 0.46127372567706537,
+    "min": 19.0047,
+    "max": 20.1275
+  },
+  "hdg_mean_rad": {
+    "mean": 0.5405022233040595,
+    "std": 0.021896714743687394,
+    "min": 0.5221230403800475,
+    "max": 0.5651367897138116
+  },
+  "duration_s": {
+    "mean": 162.87259999999998,
+    "std": 15.082154033824212,
+    "min": 144.153,
+    "max": 176.253
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 3.957184754201606,
+    "std": 0.23692987056088022,
+    "min": 3.7706161486898235,
+    "max": 4.243969887429643
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.67996,
+    "std": 0.18459975081240004,
+    "min": 29.4548,
+    "max": 29.9218
+  },
+  "alt_mean_after1_m": {
+    "mean": 1.7276215669210806,
+    "std": 0.41858913210831394,
+    "min": 1.2251409943714822,
+    "max": 2.1874439759036144
+  },
+  "alt_max_after1_m": {
+    "mean": 3.01802,
+    "std": 0.4012635443196903,
+    "min": 2.4482,
+    "max": 3.498
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "fw_inflight_wind5E",
+  "requested_runs": 5,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": [
+      5.0,
+      0.0,
+      0.0
+    ],
+    "px4_params": {},
+    "inflight_params": {
+      "FW_USE_AIRSPD": 0
+    },
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default.sdf + <wind>",
+    "link": "dds"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fw_rectangle_300x200_pursuit",
+  "vehicle": "fixedwing",
+  "frame_note": "identical to fw_rectangle.json except guidance: 'position' (position-only offboard setpoint -> PX4 FW_POSCTRL_MODE_AUTO, pursuit toward the point)",
+  "guidance": "position",
+  "cruise_speed_mps": 15.0,
+  "takeoff_alt_m": 30.0,
+  "accept_radius_h_m": 30.0,
+  "accept_radius_v_m": 10.0,
+  "hold_s": 0.0,
+  "wp_timeout_s": 120.0,
+  "waypoints": [[300, 0, 40], [300, 200, 40], [0, 200, 40], [0, 0, 40]]
+}

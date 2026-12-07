@@ -1,0 +1,13 @@
+[INFO] [1796594559.549397512] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link dds, log -> logs/sils/fw_inflight_wind0/run04.csv
+[INFO] [1796594559.549734484] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[INFO] [1796594560.585928905] [quad_waypoint_follower]: [   1.1s] phase WAIT -> PREARM
+[INFO] [1796594561.186153388] [quad_waypoint_follower]: [   1.7s] phase PREARM -> TAKEOFF
+[INFO] [1796594571.136112393] [quad_waypoint_follower]: [  11.6s] phase TAKEOFF -> ENGAGE
+[run_batch] in-flight params set: {'FW_USE_AIRSPD': 0}
+[INFO] [1796594571.236276439] [quad_waypoint_follower]: [  11.7s] phase ENGAGE -> WAYPOINTS
+[INFO] [1796594605.236760959] [quad_waypoint_follower]: [  45.7s] waypoint 0 reached
+[INFO] [1796594625.136069881] [quad_waypoint_follower]: [  65.6s] waypoint 1 reached
+[INFO] [1796594656.736199378] [quad_waypoint_follower]: [  97.2s] waypoint 2 reached
+[INFO] [1796594676.035777738] [quad_waypoint_follower]: [ 116.5s] waypoint 3 reached
+[INFO] [1796594676.036669605] [quad_waypoint_follower]: [ 116.5s] phase WAYPOINTS -> FINISH
+[INFO] [1796594676.086483580] [quad_waypoint_follower]: finished, completed=True; wrote logs/sils/fw_inflight_wind0/run04.csv

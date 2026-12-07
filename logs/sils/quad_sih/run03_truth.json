@@ -1,0 +1,104 @@
+{
+  "run": "run03",
+  "ulog": "/home/prasad/px4_work/PX4-Autopilot/build/px4_sitl_default/rootfs/log/2026-12-06/21_50_32.ulg",
+  "ulog_started_s_before_node": 0.08000000000000035,
+  "time_map": {
+    "a": 0.979,
+    "c_s": 6.268446175265553,
+    "fit_rms_m": 0.15804656673514056
+  },
+  "truth_coverage_of_waypoints": 1.0,
+  "truth_valid": true,
+  "sim_fault": false,
+  "px4_events_after_arming_s": [
+    [
+      62.9,
+      "[commander] Disarmed by external command"
+    ]
+  ],
+  "frame_offset_est_minus_truth_m": [
+    0.2489675760257836,
+    -0.13865946917219302,
+    0.677256027195029
+  ],
+  "truth_stream_lag_s": 0.08000000000000035,
+  "estimator_resets_during_waypoints": {
+    "xy": 0,
+    "z": 0
+  },
+  "completed": true,
+  "cross_track_true_m": {
+    "n": 447,
+    "mean_abs": 0.30078161266677095,
+    "rms": 0.4088667147819602,
+    "max_abs": 0.8022191157623719
+  },
+  "cross_track_true_after_leg1_m": {
+    "n": 354,
+    "mean_abs": 0.35803704097063777,
+    "rms": 0.4558407318254077,
+    "max_abs": 0.8022191157623719
+  },
+  "cross_track_est_after_leg1_m": {
+    "n": 354,
+    "mean_abs": 0.3120164896512575,
+    "rms": 0.38750183648188835,
+    "max_abs": 0.6527999999999992
+  },
+  "altitude_err_true_after_leg1_m": {
+    "n": 354,
+    "mean_abs": 0.2934440015805902,
+    "rms": 0.3464025353859119,
+    "max_abs": 1.078236178921121
+  },
+  "altitude_err_est_after_leg1_m": {
+    "n": 354,
+    "mean_abs": 0.10204350282485869,
+    "rms": 0.13300494999496756,
+    "max_abs": 0.35079999999999956
+  },
+  "est_error_horizontal_m": {
+    "n": 2729,
+    "mean_abs": 0.1404296112556361,
+    "rms": 0.161356611991179,
+    "max_abs": 0.310332005353876
+  },
+  "est_error_horizontal_uncompensated_m": {
+    "n": 2729,
+    "mean_abs": 0.2077710434070346,
+    "rms": 0.266564934545621,
+    "max_abs": 0.5889500448661695
+  },
+  "est_error_vertical_m": {
+    "n": 2729,
+    "mean_abs": 0.3396559489858072,
+    "rms": 0.4550342589307733,
+    "max_abs": 1.0105154838828518
+  },
+  "reach_events": [
+    {
+      "wp_idx": 0,
+      "est_dist_m": 0.40169408346215296,
+      "true_dist_h_m": 0.2511517156126275,
+      "true_dz_m": -1.0787331769135218
+    },
+    {
+      "wp_idx": 1,
+      "est_dist_m": 0.24577829510196098,
+      "true_dist_h_m": 0.178418167707924,
+      "true_dz_m": 0.15442953969358086
+    },
+    {
+      "wp_idx": 2,
+      "est_dist_m": 0.14563664977713595,
+      "true_dist_h_m": 0.23781088013500634,
+      "true_dz_m": 0.36193913265706623
+    },
+    {
+      "wp_idx": 3,
+      "est_dist_m": 0.5294730574245617,
+      "true_dist_h_m": 0.6946481178880981,
+      "true_dz_m": -0.524253598480561
+    }
+  ]
+}

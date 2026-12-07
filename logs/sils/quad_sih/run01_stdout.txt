@@ -1,0 +1,11 @@
+[INFO] [1796593629.514166984] [quad_waypoint_follower]: scenario 'quad_square_10m': 4 waypoints, link dds, log -> logs/sils/quad_sih/run01.csv
+[INFO] [1796593657.150024792] [quad_waypoint_follower]: [  27.7s] phase WAIT -> PREARM
+[INFO] [1796593658.750115793] [quad_waypoint_follower]: [  29.3s] phase PREARM -> TAKEOFF
+[INFO] [1796593665.900072489] [quad_waypoint_follower]: [  36.4s] phase TAKEOFF -> WAYPOINTS
+[INFO] [1796593670.800107455] [quad_waypoint_follower]: [  41.3s] waypoint 0 reached
+[INFO] [1796593678.450067276] [quad_waypoint_follower]: [  49.0s] waypoint 1 reached
+[INFO] [1796593682.900031044] [quad_waypoint_follower]: [  53.4s] waypoint 2 reached
+[INFO] [1796593699.599219066] [quad_waypoint_follower]: [  70.1s] waypoint 3 reached
+[INFO] [1796593699.599451835] [quad_waypoint_follower]: [  70.1s] phase WAYPOINTS -> LAND
+[INFO] [1796593723.549821026] [quad_waypoint_follower]: [  94.1s] touchdown detected (z/vz criterion); forcing disarm because PX4's land detector did not auto-disarm
+[INFO] [1796593723.600319751] [quad_waypoint_follower]: finished, completed=True; wrote logs/sils/quad_sih/run01.csv

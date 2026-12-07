@@ -1,0 +1,220 @@
+=== smoke_fw_sih4: run 1/1 ===
+{'run': 'run01', 'completed': 1, 'waypoints_reached': 4, 'mission_time_s': 74.5, 'xtrack_mean_m': 2.692, 'xtrack_rms_m': 5.858, 'xtrack_max_m': 29.73, 'alt_mean_m': 3.859, 'alt_max_m': 15.727, 'hdg_mean_rad': 0.172, 'duration_s': 111.302, 'xtrack_mean_after1_m': 3.35, 'xtrack_max_after1_m': 29.73, 'alt_mean_after1_m': 3.318, 'alt_max_after1_m': 3.913, 'px4_data_lost': 0}
+/home/prasad/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+wrote results/smoke_fw_sih4_overlay.png
+== smoke_fw_sih4
+  run01: 2026-12-06/22_07_14.ulg fit 0.175 m a=0.9710 cov 1.00 ok=True | xtrack>1 est 3.350 true 3.463 | alt>1 true 3.508 (max 4.078) | est err h 0.166 (max 0.452) z 0.301 (max 0.852)
+{
+ "batch": "smoke_fw_sih4",
+ "runs": 1,
+ "evaluated": 1,
+ "completed": 1,
+ "used": 1,
+ "truth_invalid_runs": [],
+ "sim_fault_runs": [],
+ "failed_runs": [],
+ "cross_track_est_after_leg1_mean_abs_m": {
+  "mean": 3.3495899766823087,
+  "std": 0.0,
+  "min": 3.3495899766823087,
+  "max": 3.3495899766823087,
+  "n": 1
+ },
+ "cross_track_true_after_leg1_mean_abs_m": {
+  "mean": 3.462792315549871,
+  "std": 0.0,
+  "min": 3.462792315549871,
+  "max": 3.462792315549871,
+  "n": 1
+ },
+ "cross_track_true_after_leg1_max_abs_m": {
+  "mean": 29.820079317264533,
+  "std": 0.0,
+  "min": 29.820079317264533,
+  "max": 29.820079317264533,
+  "n": 1
+ },
+ "altitude_err_est_after_leg1_mean_abs_m": {
+  "mean": 3.317701272727272,
+  "std": 0.0,
+  "min": 3.317701272727272,
+  "max": 3.317701272727272,
+  "n": 1
+ },
+ "altitude_err_true_after_leg1_mean_abs_m": {
+  "mean": 3.50766730805127,
+  "std": 0.0,
+  "min": 3.50766730805127,
+  "max": 3.50766730805127,
+  "n": 1
+ },
+ "altitude_err_true_after_leg1_max_abs_m": {
+  "mean": 4.078151783936903,
+  "std": 0.0,
+  "min": 4.078151783936903,
+  "max": 4.078151783936903,
+  "n": 1
+ },
+ "est_error_horizontal_mean_m": {
+  "mean": 0.165560485405115,
+  "std": 0.0,
+  "min": 0.165560485405115,
+  "max": 0.165560485405115,
+  "n": 1
+ },
+ "est_error_horizontal_max_m": {
+  "mean": 0.4521622882628655,
+  "std": 0.0,
+  "min": 0.4521622882628655,
+  "max": 0.4521622882628655,
+  "n": 1
+ },
+ "est_error_horizontal_uncompensated_mean_m": {
+  "mean": 1.3434658457133477,
+  "std": 0.0,
+  "min": 1.3434658457133477,
+  "max": 1.3434658457133477,
+  "n": 1
+ },
+ "truth_stream_lag_s": {
+  "mean": 0.11000000000000038,
+  "std": 0.0,
+  "min": 0.11000000000000038,
+  "max": 0.11000000000000038,
+  "n": 1
+ },
+ "est_error_vertical_mean_abs_m": {
+  "mean": 0.3007969246260794,
+  "std": 0.0,
+  "min": 0.3007969246260794,
+  "max": 0.3007969246260794,
+  "n": 1
+ },
+ "est_error_vertical_max_abs_m": {
+  "mean": 0.851962264843749,
+  "std": 0.0,
+  "min": 0.851962264843749,
+  "max": 0.851962264843749,
+  "n": 1
+ },
+ "reach_true_dist_h_max_m": {
+  "mean": 29.83405334953451,
+  "std": 0.0,
+  "min": 29.83405334953451,
+  "max": 29.83405334953451,
+  "n": 1
+ },
+ "reach_true_dz_max_abs_m": {
+  "mean": 4.0752748049684016,
+  "std": 0.0,
+  "min": 4.0752748049684016,
+  "max": 4.0752748049684016,
+  "n": 1
+ },
+ "time_fit_rms_m_worst": 0.17497262601171862,
+ "estimator_resets_any": false
+}
+{
+  "runs": 1,
+  "completed_runs": 1,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": null,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 74.49996549700154,
+    "std": null,
+    "min": 74.49996549700154,
+    "max": 74.49996549700154
+  },
+  "xtrack_mean_m": {
+    "mean": 2.691823422818792,
+    "std": null,
+    "min": 2.691823422818792,
+    "max": 2.691823422818792
+  },
+  "xtrack_rms_m": {
+    "mean": 5.858163269587802,
+    "std": null,
+    "min": 5.858163269587802,
+    "max": 5.858163269587802
+  },
+  "xtrack_max_m": {
+    "mean": 29.7305,
+    "std": null,
+    "min": 29.7305,
+    "max": 29.7305
+  },
+  "alt_mean_m": {
+    "mean": 3.8586673154362416,
+    "std": null,
+    "min": 3.8586673154362416,
+    "max": 3.8586673154362416
+  },
+  "alt_max_m": {
+    "mean": 15.7273,
+    "std": null,
+    "min": 15.7273,
+    "max": 15.7273
+  },
+  "hdg_mean_rad": {
+    "mean": 0.1715228187919463,
+    "std": null,
+    "min": 0.1715228187919463,
+    "max": 0.1715228187919463
+  },
+  "duration_s": {
+    "mean": 111.302,
+    "std": null,
+    "min": 111.302,
+    "max": 111.302
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 3.3495672727272727,
+    "std": null,
+    "min": 3.3495672727272727,
+    "max": 3.3495672727272727
+  },
+  "xtrack_max_after1_m": {
+    "mean": 29.7305,
+    "std": null,
+    "min": 29.7305,
+    "max": 29.7305
+  },
+  "alt_mean_after1_m": {
+    "mean": 3.317691909090909,
+    "std": null,
+    "min": 3.317691909090909,
+    "max": 3.317691909090909
+  },
+  "alt_max_after1_m": {
+    "mean": 3.9128,
+    "std": null,
+    "min": 3.9128,
+    "max": 3.9128
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "smoke_fw_sih4",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "none (PX4 SIH internal dynamics)",
+    "link": "dds",
+    "sim": "sih",
+    "px4_target": "sihsim_airplane"
+  }
+}

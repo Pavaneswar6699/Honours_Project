@@ -1,0 +1,11 @@
+{
+  "name": "quad_square_10m",
+  "vehicle": "quadrotor",
+  "frame_note": "waypoints are [north_m, east_m, altitude_up_m] in the PX4 local frame (origin = EKF origin near spawn)",
+  "takeoff_alt_m": 5.0,
+  "accept_radius_h_m": 0.5,
+  "accept_radius_v_m": 0.5,
+  "hold_s": 1.0,
+  "wp_timeout_s": 60.0,
+  "waypoints": [[10, 0, 5], [10, 10, 5], [0, 10, 5], [0, 0, 5]]
+}

@@ -1,0 +1,11 @@
+[INFO] [1796588152.794500157] [quad_waypoint_follower]: scenario 'quad_square_10m': 4 waypoints, link dds, log -> logs/sils/quad_wind5E/run01.csv
+[INFO] [1796588155.180033284] [quad_waypoint_follower]: [   2.4s] phase WAIT -> PREARM
+[INFO] [1796588165.130039656] [quad_waypoint_follower]: [  12.4s] phase PREARM -> TAKEOFF
+[INFO] [1796588172.029990772] [quad_waypoint_follower]: [  19.3s] phase TAKEOFF -> WAYPOINTS
+[INFO] [1796588175.529873987] [quad_waypoint_follower]: [  22.8s] waypoint 0 reached
+[INFO] [1796588178.980517356] [quad_waypoint_follower]: [  26.2s] waypoint 1 reached
+[INFO] [1796588182.380535323] [quad_waypoint_follower]: [  29.6s] waypoint 2 reached
+[INFO] [1796588185.780196625] [quad_waypoint_follower]: [  33.0s] waypoint 3 reached
+[INFO] [1796588185.780810314] [quad_waypoint_follower]: [  33.0s] phase WAYPOINTS -> LAND
+[ERROR] [1796588275.830008451] [quad_waypoint_follower]: landing not confirmed within 90 s
+[INFO] [1796588275.831517710] [quad_waypoint_follower]: finished, completed=True; wrote logs/sils/quad_wind5E/run01.csv

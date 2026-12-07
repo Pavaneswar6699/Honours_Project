@@ -1,0 +1,134 @@
+=== smoke_fw_mavros: run 1/1 ===
+{'run': 'run01', 'completed': 0, 'waypoints_reached': 0, 'mission_time_s': nan, 'xtrack_mean_m': None, 'xtrack_rms_m': None, 'xtrack_max_m': None, 'alt_mean_m': None, 'alt_max_m': None, 'hdg_mean_rad': None, 'duration_s': None, 'xtrack_mean_after1_m': None, 'xtrack_max_after1_m': None, 'alt_mean_after1_m': None, 'alt_max_after1_m': None, 'px4_data_lost': 0}
+/home/prasad/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+/home/prasad/Honours_Project/logs/sils/smoke_fw_mavros/run01.csv: empty log
+== smoke_fw_mavros
+  smoke_fw_mavros/run01.csv: FAILED IndexError: list index out of range
+{
+ "batch": "smoke_fw_mavros",
+ "runs": 1,
+ "evaluated": 0,
+ "completed": 0,
+ "used": 0,
+ "truth_invalid_runs": [],
+ "sim_fault_runs": [],
+ "failed_runs": [],
+ "cross_track_est_after_leg1_mean_abs_m": null,
+ "cross_track_true_after_leg1_mean_abs_m": null,
+ "cross_track_true_after_leg1_max_abs_m": null,
+ "altitude_err_est_after_leg1_mean_abs_m": null,
+ "altitude_err_true_after_leg1_mean_abs_m": null,
+ "altitude_err_true_after_leg1_max_abs_m": null,
+ "est_error_horizontal_mean_m": null,
+ "est_error_horizontal_max_m": null,
+ "est_error_horizontal_uncompensated_mean_m": null,
+ "truth_stream_lag_s": null,
+ "est_error_vertical_mean_abs_m": null,
+ "est_error_vertical_max_abs_m": null,
+ "reach_true_dist_h_max_m": null,
+ "reach_true_dz_max_abs_m": null,
+ "time_fit_rms_m_worst": null,
+ "estimator_resets_any": false
+}
+{
+  "runs": 1,
+  "completed_runs": 0,
+  "waypoints_reached": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "mission_time_s": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_rms_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "hdg_mean_rad": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "duration_s": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "xtrack_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_mean_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "alt_max_after1_m": {
+    "mean": null,
+    "std": null,
+    "min": null,
+    "max": null
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": null,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "smoke_fw_mavros",
+  "requested_runs": 1,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/fw_rectangle.json",
+    "wind_enu_mps": null,
+    "px4_params": {},
+    "inflight_params": null,
+    "noise_scale": null,
+    "noise_values_scaled": 0,
+    "world": "PX4 default (via make target)",
+    "link": "mavros"
+  }
+}

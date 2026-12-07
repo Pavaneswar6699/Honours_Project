@@ -1,0 +1,107 @@
+{
+  "ref": "quad_wind0",
+  "sim": "quad_sih",
+  "what": "dynamics model: Gazebo x500 -> PX4 SIH (quadrotor)",
+  "ref_runs": {
+    "runs": 5,
+    "completed": 5,
+    "landed": 5,
+    "landed_known": 5,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04",
+      "run05"
+    ]
+  },
+  "sim_runs": {
+    "runs": 5,
+    "completed": 5,
+    "landed": 5,
+    "landed_known": 5,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04",
+      "run05"
+    ]
+  },
+  "metrics": {
+    "mission_time_s": {
+      "ref_mean": 14.180178866800087,
+      "ref_std": 0.7663770095453422,
+      "n_ref": 5,
+      "sim_mean": 24.390051774400128,
+      "sim_std": 5.623111940945242,
+      "n_sim": 5,
+      "diff": 10.20987290760004,
+      "rel_diff": 0.7200101637296208,
+      "eta_5pct": 0.05201210195818984,
+      "kp_spread": 0.10809130360684703,
+      "eta_spread": 0.11188654244591016,
+      "effect_size_d": 2.5442634211356903
+    },
+    "cross_track_true_after_leg1_m": {
+      "ref_mean": 0.25471956739367096,
+      "ref_std": 0.03623530592214643,
+      "n_ref": 5,
+      "sim_mean": 0.4192727339118433,
+      "sim_std": 0.1733485033810125,
+      "n_sim": 5,
+      "diff": 0.1645531665181723,
+      "rel_diff": 0.646016983311903,
+      "eta_5pct": 0.057950457529627714,
+      "kp_spread": 0.28451136512920105,
+      "eta_spread": 0.3136397832299299,
+      "effect_size_d": 1.3140579339840288
+    },
+    "altitude_err_true_after_leg1_m": {
+      "ref_mean": 0.2088268873228384,
+      "ref_std": 0.07738382214135958,
+      "n_ref": 5,
+      "sim_mean": 0.30604559138507514,
+      "sim_std": 0.05726856312765958,
+      "n_sim": 5,
+      "diff": 0.09721870406223673,
+      "rel_diff": 0.46554687142341167,
+      "eta_5pct": 0.08029037281061209,
+      "kp_spread": 0.7411289143215274,
+      "eta_spread": 0.7666308089398154,
+      "effect_size_d": 1.4281476810162257
+    },
+    "est_error_horizontal_m": {
+      "ref_mean": 0.2328563036946884,
+      "ref_std": 0.007506218248212948,
+      "n_ref": 5,
+      "sim_mean": 0.16507100387230608,
+      "sim_std": 0.04865957820008876,
+      "n_sim": 5,
+      "diff": -0.06778529982238232,
+      "rel_diff": -0.29110356364352336,
+      "eta_5pct": 0.1277643943908668,
+      "kp_spread": 0.06447081851865855,
+      "eta_spread": 0.16385774049153023,
+      "effect_size_d": -1.947042560131895
+    },
+    "est_error_vertical_m": {
+      "ref_mean": 0.16363903505003027,
+      "ref_std": 0.07225959859429182,
+      "n_ref": 5,
+      "sim_mean": 0.3379698852317804,
+      "sim_std": 0.08101030213226885,
+      "n_sim": 5,
+      "diff": 0.17433085018175012,
+      "rel_diff": 1.0653378035897791,
+      "eta_5pct": 0.03517831555896176,
+      "kp_spread": 0.8831584538762343,
+      "eta_spread": 0.5280099165430291,
+      "effect_size_d": 2.2711231954128284
+    }
+  },
+  "combined_eta_5pct": 0.0775516764534465,
+  "worst_eta_5pct": 0.03517831555896176,
+  "combined_eta_spread": 0.4481640637774296,
+  "worst_eta_spread": 0.11188654244591016
+}

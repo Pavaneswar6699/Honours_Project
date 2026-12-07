@@ -1,0 +1,106 @@
+{
+  "ref": "quad_wind5E",
+  "sim": "quad_wind5E_baro",
+  "what": "EKF2 height reference: GPS -> baro (quadrotor, wind 5 m/s)",
+  "ref_runs": {
+    "runs": 5,
+    "completed": 4,
+    "landed": 2,
+    "landed_known": 5,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04"
+    ]
+  },
+  "sim_runs": {
+    "runs": 5,
+    "completed": 5,
+    "landed": 5,
+    "landed_known": 5,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04",
+      "run05"
+    ]
+  },
+  "metrics": {
+    "mission_time_s": {
+      "ref_mean": 14.100033447249643,
+      "ref_std": 0.44342407577490633,
+      "n_ref": 4,
+      "sim_mean": 14.310025735599993,
+      "sim_std": 0.6319318345385736,
+      "n_sim": 5,
+      "diff": 0.20999228835034955,
+      "rel_diff": 0.01489303476732608,
+      "eta_5pct": 0.9293880135527206,
+      "kp_spread": 0.06289688282426036,
+      "eta_spread": 0.9536035334968133,
+      "effect_size_d": 0.3756691443768046
+    },
+    "cross_track_true_after_leg1_m": {
+      "ref_mean": 0.3171014031047379,
+      "ref_std": 0.04384795308616479,
+      "n_ref": 4,
+      "sim_mean": 0.2469319346006739,
+      "sim_std": 0.009512262244885234,
+      "n_sim": 5,
+      "diff": -0.070169468504064,
+      "rel_diff": -0.22128400510699467,
+      "eta_5pct": 0.1670832672407272,
+      "kp_spread": 0.2765547717976001,
+      "eta_spread": 0.6838750120936072,
+      "effect_size_d": -2.371220145022528
+    },
+    "altitude_err_true_after_leg1_m": {
+      "ref_mean": 0.4363531621563014,
+      "ref_std": 0.21407178663639648,
+      "n_ref": 4,
+      "sim_mean": 0.29511850312568266,
+      "sim_std": 0.19543476480026128,
+      "n_sim": 5,
+      "diff": -0.14123465903061871,
+      "rel_diff": -0.3236705294690372,
+      "eta_5pct": 0.11508870075585599,
+      "kp_spread": 0.9811859072065857,
+      "eta_spread": 0.9153704246450145,
+      "effect_size_d": -0.6935812191923015
+    },
+    "est_error_horizontal_m": {
+      "ref_mean": 0.22659481932263667,
+      "ref_std": 0.03413463247454636,
+      "n_ref": 4,
+      "sim_mean": 0.19172880233959294,
+      "sim_std": 0.014944869559312922,
+      "n_sim": 5,
+      "diff": -0.03486601698304373,
+      "rel_diff": -0.1538694357058526,
+      "eta_5pct": 0.23678256727189795,
+      "kp_spread": 0.3012834324861048,
+      "eta_spread": 0.826560827350916,
+      "effect_size_d": -1.3924279348839168
+    },
+    "est_error_vertical_m": {
+      "ref_mean": 0.4704917626866511,
+      "ref_std": 0.19203704081793674,
+      "n_ref": 4,
+      "sim_mean": 0.33046729035750283,
+      "sim_std": 0.20195561270604037,
+      "n_sim": 5,
+      "diff": -0.14002447232914828,
+      "rel_diff": -0.2976130156446649,
+      "eta_5pct": 0.1250140599543935,
+      "kp_spread": 0.816324773557551,
+      "eta_spread": 0.8993709681609905,
+      "effect_size_d": -0.7080320800442187
+    }
+  },
+  "combined_eta_5pct": 0.4419544787235742,
+  "worst_eta_5pct": 0.11508870075585599,
+  "combined_eta_spread": 0.8610480457280304,
+  "worst_eta_spread": 0.6838750120936072
+}

@@ -57,7 +57,8 @@ SILS-Gazebo vs SILS-SIH separately measures model sensitivity.
 5. **Runs**: same scenarios (`quad_square.json`, `fw_rectangle.json`), 5 runs each, power-cycle the board
    between runs (equivalent of "fresh SITL per run"). Copy the SD-card ULogs to `logs/hils/<batch>/`.
 6. **Same evaluation**: `metrics.py`, `groundtruth.py --run`, `plot_batch.py`, and SILS-SIH vs HILS-SIH
-   agreement with `uav_common/credibility.py` (Dai et al. indices; HILS as reference).
+   agreement: `python3 experiments/compare_batches.py --ref <hils batch> --sim quad_sih` (and `fw_sih`) —
+   Dai et al. indices with HILS as reference, already used for the SILS comparisons in results.md §5.
 
 ## 4. What is pending
 

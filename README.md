@@ -84,6 +84,9 @@ experiments/sils/run_campaign.sh 5
 # after it: tables and figures
 python3 experiments/sils/summarise_campaign.py > results/campaign_tables.md
 python3 visualisations/plot_campaign.py
+# agreement between test setups (credibility indices; later also HILS vs SILS-SIH)
+python3 experiments/compare_batches.py --pairs --update-doc
+python3 experiments/compare_batches.py --ref quad_wind0 --sim quad_sih
 ```
 
 `--sim sih` flies PX4's built-in SIH model instead of Gazebo (the same simulator the HILS board runs). PX4 v1.15.4's

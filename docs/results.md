@@ -171,7 +171,99 @@ joint (a, c) refinement (`groundtruth.py`) all five fit within 0.13–0.30 m. Re
 the refinement changed no reported metric by more than 0.007 m.
 <!-- FWSIH:END -->
 
-## 5. Harness and analysis faults found and fixed during the campaign
+## 5. Agreement between test setups (credibility indices)
+
+`experiments/compare_batches.py --pairs --update-doc` scores how far a change in the test setup moves the results,
+with the normalised indices of Dai et al. (2019) (`navigation/uav_common/credibility.py`; η = 1 identical,
+**0.6 = pass**, i.e. the difference equals the tolerance). Two tolerances: the paper's fixed 5 % of the reference
+mean, and the project's spread-based tolerance Kp = max(5 %, 2·std/|mean|) of the reference batch (a project
+choice: two setups should not "fail" by less than their normal run-to-run scatter). Effect size d = difference /
+pooled std. n = 4–5 runs per batch, so all figures are descriptive. The same command scores HILS against SILS-SIH
+once board runs exist (`--ref <hils batch> --sim quad_sih`).
+
+<!-- COMPARE:BEGIN -->
+**`fw_wind0` (reference) vs `fw_mavros`** — link: uXRCE-DDS -> MAVROS (fixed-wing)  
+completed 5/5 vs 5/5; runs used 5 vs 4
+
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 71.54 ± 0.16 | 71.24 ± 0.39 | -0.30 (-0 %) | -1.1 | 0.99 | 0.99 (Kp 5 %) |
+| True cross-track, mean |.| [m] | 4.79 ± 0.11 | 4.89 ± 0.10 | +0.10 (+2 %) | 1.0 | 0.87 | 0.87 (Kp 5 %) |
+| True altitude error, mean |.| [m] | 1.27 ± 0.36 | 0.96 ± 0.62 | -0.31 (-24 %) | -0.6 | 0.15 | 0.87 (Kp 57 %) |
+| Horizontal estimation error [m] | 0.35 ± 0.01 | 0.37 ± 0.01 | +0.02 (+5 %) | 1.4 | 0.62 | 0.74 (Kp 7 %) |
+| Vertical estimation error, mean |.| [m] | 0.20 ± 0.10 | 0.31 ± 0.10 | +0.11 (+54 %) | 1.1 | 0.07 | 0.81 (Kp 100 %) |
+| **combined (RMS) / worst** | | | | | 0.66 / 0.07 | 0.86 / 0.74 |
+
+**`quad_wind0` (reference) vs `quad_sih`** — dynamics model: Gazebo x500 -> PX4 SIH (quadrotor)  
+completed 5/5, landed 5/5 vs 5/5, landed 5/5; runs used 5 vs 5
+
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 14.18 ± 0.77 | 24.39 ± 5.62 | +10.21 (+72 %) | 2.5 | 0.05 | 0.11 (Kp 11 %) |
+| True cross-track, mean |.| [m] | 0.25 ± 0.04 | 0.42 ± 0.17 | +0.16 (+65 %) | 1.3 | 0.06 | 0.31 (Kp 28 %) |
+| True altitude error, mean |.| [m] | 0.21 ± 0.08 | 0.31 ± 0.06 | +0.10 (+47 %) | 1.4 | 0.08 | 0.77 (Kp 74 %) |
+| Horizontal estimation error [m] | 0.23 ± 0.01 | 0.17 ± 0.05 | -0.07 (-29 %) | -1.9 | 0.13 | 0.16 (Kp 6 %) |
+| Vertical estimation error, mean |.| [m] | 0.16 ± 0.07 | 0.34 ± 0.08 | +0.17 (+107 %) | 2.3 | 0.04 | 0.53 (Kp 88 %) |
+| **combined (RMS) / worst** | | | | | 0.08 / 0.04 | 0.45 / 0.11 |
+
+**`fw_wind0` (reference) vs `fw_sih`** — dynamics model: Gazebo rc_cessna -> PX4 SIH (fixed-wing)  
+completed 5/5 vs 5/5; runs used 5 vs 5
+
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 71.54 ± 0.16 | 74.55 ± 0.23 | +3.01 (+4 %) | 15.5 | 0.67 | 0.67 (Kp 5 %) |
+| True cross-track, mean |.| [m] | 4.79 ± 0.11 | 3.41 ± 0.12 | -1.38 (-29 %) | -12.1 | 0.13 | 0.13 (Kp 5 %) |
+| True altitude error, mean |.| [m] | 1.27 ± 0.36 | 3.74 ± 0.54 | +2.47 (+194 %) | 5.4 | 0.02 | 0.21 (Kp 57 %) |
+| Horizontal estimation error [m] | 0.35 ± 0.01 | 0.19 ± 0.04 | -0.16 (-45 %) | -5.5 | 0.08 | 0.11 (Kp 7 %) |
+| Vertical estimation error, mean |.| [m] | 0.20 ± 0.10 | 0.62 ± 0.13 | +0.42 (+212 %) | 3.6 | 0.02 | 0.33 (Kp 100 %) |
+| **combined (RMS) / worst** | | | | | 0.31 / 0.02 | 0.35 / 0.11 |
+
+**`quad_wind5E` (reference) vs `quad_wind5E_baro`** — EKF2 height reference: GPS -> baro (quadrotor, wind 5 m/s)  
+completed 4/5, landed 2/5 vs 5/5, landed 5/5; runs used 4 vs 5
+
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 14.10 ± 0.44 | 14.31 ± 0.63 | +0.21 (+1 %) | 0.4 | 0.93 | 0.95 (Kp 6 %) |
+| True cross-track, mean |.| [m] | 0.32 ± 0.04 | 0.25 ± 0.01 | -0.07 (-22 %) | -2.4 | 0.17 | 0.68 (Kp 28 %) |
+| True altitude error, mean |.| [m] | 0.44 ± 0.21 | 0.30 ± 0.20 | -0.14 (-32 %) | -0.7 | 0.12 | 0.92 (Kp 98 %) |
+| Horizontal estimation error [m] | 0.23 ± 0.03 | 0.19 ± 0.01 | -0.03 (-15 %) | -1.4 | 0.24 | 0.83 (Kp 30 %) |
+| Vertical estimation error, mean |.| [m] | 0.47 ± 0.19 | 0.33 ± 0.20 | -0.14 (-30 %) | -0.7 | 0.13 | 0.90 (Kp 82 %) |
+| **combined (RMS) / worst** | | | | | 0.44 / 0.12 | 0.86 / 0.68 |
+
+**`fw_wind0` (reference) vs `fw_inflight_wind0`** — airspeed sensor used -> not used in flight (fixed-wing)  
+completed 5/5 vs 5/5; runs used 5 vs 5
+
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 71.54 ± 0.16 | 104.94 ± 1.33 | +33.40 (+47 %) | 35.2 | 0.08 | 0.08 (Kp 5 %) |
+| True cross-track, mean |.| [m] | 4.79 ± 0.11 | 2.62 ± 0.08 | -2.17 (-45 %) | -22.6 | 0.08 | 0.08 (Kp 5 %) |
+| True altitude error, mean |.| [m] | 1.27 ± 0.36 | 1.03 ± 0.21 | -0.24 (-19 %) | -0.8 | 0.19 | 0.91 (Kp 57 %) |
+| Horizontal estimation error [m] | 0.35 ± 0.01 | 0.36 ± 0.01 | +0.01 (+3 %) | 1.0 | 0.80 | 0.88 (Kp 7 %) |
+| Vertical estimation error, mean |.| [m] | 0.20 ± 0.10 | 0.29 ± 0.16 | +0.09 (+46 %) | 0.7 | 0.08 | 0.85 (Kp 100 %) |
+| **combined (RMS) / worst** | | | | | 0.37 / 0.08 | 0.69 / 0.08 |
+<!-- COMPARE:END -->
+
+**What the indices show**
+
+- **C1 — Link (DDS → MAVROS): agree** (spread-based combined 0.86, worst 0.74; mission time and cross-track ≥ 0.87
+  under both tolerances). Supports using MAVROS for HILS and RflySim.
+- **C2 — Dynamics model (Gazebo → PX4 SIH): disagree for both aircraft** (combined 0.45 quad / 0.35 fixed-wing,
+  worst 0.11; e.g. quad mission time +72 %, fixed-wing true altitude error ×2.9). The same autopilot and mission
+  give different numbers on a different simulated aircraft, so **HILS-SIH must be compared with SILS-SIH, not with
+  SILS-Gazebo** — otherwise model differences would be read as hardware effects. This is the reason the SILS-SIH
+  batches were flown.
+- **C3 — Height reference (GPS → baro): the indices pass, the outcome does not** (combined 0.86, worst 0.68, yet
+  landings confirmed 2/5 vs 5/5). Indices on continuous metrics are blind to a binary outcome such as a missed
+  landing, so completion and landing rates are reported next to them, never replaced by them.
+- **C4 — Airspeed sensor off: large, systematic change** (mission time d = 35, cross-track d = −23; η 0.08). The
+  airspeed-off fixed-wing batches are a different operating point, as stated in F3.
+- **C5 — Method: the fixed 5 % tolerance is too strict for small, noisy metrics.** For the vertical estimation error
+  (≈ 0.2 m, run-to-run std ≈ 0.1 m) a 0.1 m difference already gives η ≈ 0.07 under 5 %, although it is within the
+  scatter of repeated runs of the *same* setup (d ≈ 1). For mission time and cross-track (small relative scatter)
+  both tolerances agree. The tolerance choice therefore decides the verdict for estimation-error metrics and has to
+  be stated with any credibility figure.
+
+## 6. Harness and analysis faults found and fixed during the campaign
 
 | Fault | Effect | Fix |
 |---|---|---|
@@ -183,7 +275,7 @@ the refinement changed no reported metric by more than 0.007 m.
 | Ground truth: log search fell back to a 3 h window when the fit was poor | a run whose log closed early (failsafe) was paired with an older log | the log that started in the run's own window is always used |
 | SITL start fault (`quad_wind5E` run05) | run never flew | counted as not completed; not re-flown (reported as is) |
 
-## 6. Limits of these results
+## 7. Limits of these results
 
 - Simulation only; wind is steady (no gusts/turbulence); noise scaling covers IMU and barometer only
   (GPS/magnetometer come from PX4's own simulators).

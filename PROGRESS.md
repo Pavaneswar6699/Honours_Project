@@ -77,7 +77,8 @@ Code changes 2026-12-07:
 | Wind acts on the quad (5-run check) and fixed-wing leg speeds vs control | **Tested** (results.md Q3, F4) |
 | Firmware v1.15.4 for fmu-v6c and fmu-v5: local build (ARM GCC 9-2020-q2 in /opt) + official binaries + QGC 5.1.5 AppImage in `~/px4_work/hils_downloads/` | **Ready** for HILS |
 | Literature review (33 papers, 20 docs) + IEEE references | written (`docs/literature_review.md`, `docs/references.md`); 4 DOIs spot-checked via Crossref |
-| Unit tests | 19 pass |
+| Comparison stage: `experiments/compare_batches.py` (Dai et al. indices between batches; HILS-ready) | **Tested** on 5 SILS pairs — results.md §5 (link agrees; Gazebo vs SIH disagrees → HILS must be compared with SILS-SIH) |
+| Unit tests | 20 pass |
 
 ## Pending (in order)
 1. HILS: Pixhawk 6C or CUAV V5 Nano from the lab — **Awaiting hardware**. Everything else is ready

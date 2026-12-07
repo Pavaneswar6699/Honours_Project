@@ -1,0 +1,107 @@
+{
+  "ref": "fw_wind0",
+  "sim": "fw_inflight_wind0",
+  "what": "airspeed sensor used -> not used in flight (fixed-wing)",
+  "ref_runs": {
+    "runs": 5,
+    "completed": 5,
+    "landed": 0,
+    "landed_known": 0,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04",
+      "run05"
+    ]
+  },
+  "sim_runs": {
+    "runs": 5,
+    "completed": 5,
+    "landed": 0,
+    "landed_known": 0,
+    "used": [
+      "run01",
+      "run02",
+      "run03",
+      "run04",
+      "run05"
+    ]
+  },
+  "metrics": {
+    "mission_time_s": {
+      "ref_mean": 71.54006303879979,
+      "ref_std": 0.15561491195989968,
+      "n_ref": 5,
+      "sim_mean": 104.9398729319997,
+      "sim_std": 1.332016961153859,
+      "n_sim": 5,
+      "diff": 33.399809893199915,
+      "rel_diff": 0.4668686114392367,
+      "eta_5pct": 0.08006452392438437,
+      "kp_spread": 0.05,
+      "eta_spread": 0.08006452392438437,
+      "effect_size_d": 35.22131449953165
+    },
+    "cross_track_true_after_leg1_m": {
+      "ref_mean": 4.794336825607435,
+      "ref_std": 0.10751817863614765,
+      "n_ref": 5,
+      "sim_mean": 2.6246628662797598,
+      "sim_std": 0.08299767177085991,
+      "n_sim": 5,
+      "diff": -2.1696739593276755,
+      "rel_diff": -0.4525493385735953,
+      "eta_5pct": 0.08258086046025373,
+      "kp_spread": 0.05,
+      "eta_spread": 0.08258086046025373,
+      "effect_size_d": -22.590494600800593
+    },
+    "altitude_err_true_after_leg1_m": {
+      "ref_mean": 1.2708506783637754,
+      "ref_std": 0.35956608429425907,
+      "n_ref": 5,
+      "sim_mean": 1.0283551156949904,
+      "sim_std": 0.2081524937220269,
+      "n_sim": 5,
+      "diff": -0.24249556266878503,
+      "rel_diff": -0.1908135761323265,
+      "eta_5pct": 0.1928381988042008,
+      "kp_spread": 0.5658667700554744,
+      "eta_spread": 0.9120553255896696,
+      "effect_size_d": -0.8254280795691338
+    },
+    "est_error_horizontal_m": {
+      "ref_mean": 0.34860150284183955,
+      "ref_std": 0.011980715295388678,
+      "n_ref": 5,
+      "sim_mean": 0.35830062682401814,
+      "sim_std": 0.0052830439017018714,
+      "n_sim": 5,
+      "diff": 0.009699123982178592,
+      "rel_diff": 0.027822955159717378,
+      "eta_5pct": 0.8030941901976167,
+      "kp_spread": 0.06873587863345688,
+      "eta_spread": 0.8800129688746284,
+      "effect_size_d": 1.0475654844989277
+    },
+    "est_error_vertical_m": {
+      "ref_mean": 0.19938782892888207,
+      "ref_std": 0.09988973520395095,
+      "n_ref": 5,
+      "sim_mean": 0.29120693939017084,
+      "sim_std": 0.16488424915257352,
+      "n_sim": 5,
+      "diff": 0.09181911046128877,
+      "rel_diff": 0.46050509178290383,
+      "eta_5pct": 0.08116366181805303,
+      "kp_spread": 1.0019642195871419,
+      "eta_spread": 0.8526392826998609,
+      "effect_size_d": 0.6735693641413424
+    }
+  },
+  "combined_eta_5pct": 0.37469035636176273,
+  "worst_eta_5pct": 0.08006452392438437,
+  "combined_eta_spread": 0.6850534891864347,
+  "worst_eta_spread": 0.08006452392438437
+}

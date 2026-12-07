@@ -61,3 +61,22 @@ def test_leg_geometry_quad():
     assert g[1] == ((1.0, 2.0), (10.0, 0.0, -5.0))     # leg 0 starts at the arming/takeoff point
     assert g[2] == ((10.0, 0.0), (10.0, 10.0, -5.0))   # leg 1 starts at waypoint 0
     assert not math.isnan(g[2][1][2])
+
+
+# ---------------------------------------------------------------- batch comparison (experiments/compare_batches.py)
+def test_compare_metric_identical_and_tolerances():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments"))
+    from compare_batches import compare_metric
+    same = compare_metric([10.0, 10.0, 10.0], [10.0, 10.0, 10.0])
+    assert same["eta_5pct"] == pytest.approx(1.0) and same["diff"] == 0.0
+    # difference exactly 5 % of the reference mean -> the paper's pass mark 0.6
+    m = compare_metric([10.0, 10.0], [10.5, 10.5])
+    assert m["eta_5pct"] == pytest.approx(0.6, abs=1e-9)
+    # large run-to-run scatter widens the spread-based tolerance (Kp = 2*std/mean), never below 5 %
+    r = [8.0, 12.0, 8.0, 12.0]          # mean 10, std 2.309 -> Kp 0.462
+    m = compare_metric(r, [11.0, 11.0, 11.0, 11.0])
+    assert m["kp_spread"] == pytest.approx(2 * 2.3094 / 10, abs=1e-3)
+    assert m["eta_spread"] > m["eta_5pct"]
+    assert m["effect_size_d"] == pytest.approx(1.0 / math.sqrt(3 * 2.3094 ** 2 / 6), abs=1e-3)
+    assert compare_metric([], [1.0]) is None

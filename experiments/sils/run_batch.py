@@ -92,6 +92,7 @@ def start_sitl(target, world_file=None, models_dir=None, timeout=180):
         os.remove(log)
     env = ["-e", f"WORLD_FILE={world_file}"] if world_file else []
     env += ["-e", f"MODELS_DIR={models_dir}"] if models_dir else []
+    env += ["-e", "HEADLESS=0"] if os.environ.get("SITL_GUI") == "1" else []  # Gazebo window (flight videos)
     with open(START) as fh:
         proc = subprocess.Popen(["docker", "exec", "-i"] + env + [CONT, "bash", "-s", "--", target], stdin=fh,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

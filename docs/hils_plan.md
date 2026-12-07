@@ -1,4 +1,8 @@
-# HILS plan and procedure — **awaiting hardware** (nothing below has been run on a board yet)
+# HILS plan and procedure: **run on a Pixhawk 1 on 2026-12-07** (results in `results.md` §8)
+
+The plan below was written for a Pixhawk 6C / CUAV V5 Nano. The board actually used was a Pixhawk 1 (FMUv3, PX4 built locally because v1.15.4 has no official FMUv3 binary); see `hils_quickstart.md`.
+
+**Quick-start command sheet for the board session: [`hils_quickstart.md`](hils_quickstart.md).** Tooling (`env/start_hils_container.sh`, `experiments/hils/hils_board.py`, `experiments/hils/run_hils.py`) implemented and tested end to end against PX4 SITL SIH on 2026-12-07.
 
 Facts marked ✔ were verified in the PX4 v1.15.4 source tree (`~/px4_work/PX4-Autopilot`) on 2026-12-07.
 Items marked **[verify ...]** still need checking on the real board. SIH per PX4 v1.15 docs [D3]: supports quadrotors,

@@ -1,0 +1,10 @@
+[run_hils] board reboot rc=0
+port: /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00
+rebooting board ...
+board back on /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00 after 9 s; waiting 20 s for PX4 to settle
+[INFO] [1796638827.642616097] [quad_waypoint_follower]: scenario 'fw_rectangle_300x200': 4 waypoints, link mavros, log -> logs/hils/hils_fw/run01.csv
+[INFO] [1796638827.642920640] [quad_waypoint_follower]: fixed-wing guidance mode: path, cruise 15.0 m/s
+[INFO] [1796638828.679698612] [quad_waypoint_follower]: [   1.1s] phase WAIT -> PREARM
+[INFO] [1796638836.829923004] [quad_waypoint_follower]: [   9.2s] phase PREARM -> TAKEOFF
+[ERROR] [1796639016.879648447] [quad_waypoint_follower]: takeoff timeout (climbed -0.2 m)
+[INFO] [1796639016.880769550] [quad_waypoint_follower]: finished, completed=False; wrote logs/hils/hils_fw/run01.csv

@@ -338,12 +338,50 @@ def _fmt(s, k, f="mean_abs"):
     return "  nan" if v is None else f"{v:.3f}"
 
 
-def evaluate_batch(batch, log_dir=os.path.join(ROOT, "logs", "sils"), res_dir=os.path.join(ROOT, "results")):
+def pair_ulogs(runs, ulog_dir):
+    """HILS: map each run CSV to the board ULog (copied from the SD card into ulog_dir, any sub-folders) whose estimate
+    matches the run best. The SD card also holds logs of setup reboots and of other runs, so pairing by file order is
+    not safe; the time-map fit residual decides, and a log is used for at most one run."""
+    logs = {}
+    for p in sorted(glob.glob(os.path.join(ulog_dir, "**", "*.ulg"), recursive=True)):
+        try:
+            logs[p] = load_ulog(p)
+        except Exception as e:  # noqa: BLE001  logs without the needed topics (e.g. aborted boots)
+            print(f"  skip {os.path.relpath(p, ulog_dir)}: {type(e).__name__}")
+    pairs, used = {}, set()
+    for r in runs:
+        with open(r, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        best = (np.inf, None)
+        for p, L in logs.items():
+            if p in used:
+                continue
+            try:
+                fit = fit_time_map(rows, L)[2]
+            except (ValueError, KeyError, IndexError):
+                continue
+            if best[1] is None or fit < best[0]:
+                best = (fit, p)
+        if best[1] is not None:
+            pairs[r] = best[1]
+            used.add(best[1])
+            print(f"  {os.path.basename(r)} <- {os.path.relpath(best[1], ulog_dir)} (fit {best[0]:.3f} m)")
+        else:
+            print(f"  {os.path.basename(r)}: no matching ULog in {ulog_dir}")
+    return pairs
+
+
+def evaluate_batch(batch, log_dir=os.path.join(ROOT, "logs", "sils"), res_dir=os.path.join(ROOT, "results"),
+                   ulog_dir=None):
+    """ulog_dir: HILS - take each run's ULog from this folder (pair_ulogs) instead of the SITL log folder."""
     runs = sorted(glob.glob(os.path.join(log_dir, batch, "run[0-9][0-9].csv")))
+    ulog_for = pair_ulogs(runs, ulog_dir) if ulog_dir else {}
     out = []
     for p in runs:
         try:
-            s = evaluate_run(p, p[:-4] + "_events.json")
+            if ulog_dir and p not in ulog_for:
+                raise FileNotFoundError("no paired ULog")
+            s = evaluate_run(p, p[:-4] + "_events.json", ulog_for.get(p))
         except Exception as e:  # report and continue: one bad log must not hide the rest
             print(f"  {batch}/{os.path.basename(p)}: FAILED {type(e).__name__}: {e}")
             continue
@@ -403,15 +441,18 @@ def main():
     g.add_argument("--all", action="store_true", help="every batch directory in logs/sils with runNN.csv files")
     g.add_argument("--run", help="single run CSV (events JSON next to it)")
     ap.add_argument("--ulog", help="with --run: use this .ulg instead of searching")
+    ap.add_argument("--log-kind", choices=["sils", "hils"], default="sils", help="logs/sils (default) or logs/hils")
+    ap.add_argument("--ulog-dir", help="HILS: folder with the ULogs copied from the board's SD card")
     a = ap.parse_args()
     if a.run:
         print(json.dumps(evaluate_run(a.run, a.run[:-4] + "_events.json", a.ulog), indent=2))
         return
+    log_dir = os.path.join(ROOT, "logs", a.log_kind)
     batches = a.batch or sorted(os.path.basename(os.path.dirname(p)) for p in
-                                glob.glob(os.path.join(ROOT, "logs", "sils", "*", "run01.csv")))
+                                glob.glob(os.path.join(log_dir, "*", "run01.csv")))
     for b in batches:
         print(f"== {b}")
-        agg = evaluate_batch(b)
+        agg = evaluate_batch(b, log_dir=log_dir, ulog_dir=a.ulog_dir)
         print(json.dumps({k: v for k, v in agg.items() if k != "note"}, indent=1))
 
 

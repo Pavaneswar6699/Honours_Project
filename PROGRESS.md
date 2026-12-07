@@ -81,8 +81,8 @@ Code changes 2026-12-07:
 | Unit tests | 20 pass |
 
 ## Pending (in order)
-1. HILS: Pixhawk 6C or CUAV V5 Nano from the lab — **Awaiting hardware**. Everything else is ready
-   (`docs/hils_plan.md`): firmware files, QGC, MAVROS serial route, SILS-SIH baselines `quad_sih` / `fw_sih`.
+1. HILS: **done on a lab Pixhawk 1 (FMUv3) on 2026-12-07**. Quadrotor `hils_quad` 5/5 completed, compared with `quad_sih`. Fixed-wing: no completed mission (SIH runway takeoff too marginal on the board), diagnosed; see `docs/results.md` §8. Board returned with ArduCopter 4.7.3 and its parameters restored.
+   Background in `docs/hils_plan.md`; ready: firmware files, QGC, MAVROS serial route, SILS-SIH baselines `quad_sih` / `fw_sih`.
    Needs (ask first, system change): user in group `dialout` for USB serial access.
 2. RflySim on the Windows partition — **Not started** (Windows-only).
 3. Open questions in results.md: bimodal upwind groundspeed (F4), shorter missions with noise (F5); the

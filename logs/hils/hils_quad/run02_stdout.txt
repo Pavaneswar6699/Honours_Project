@@ -1,0 +1,15 @@
+[run_hils] board reboot rc=0
+port: /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00
+rebooting board ...
+board back on /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00 after 9 s; waiting 20 s for PX4 to settle
+[INFO] [1796637807.596287161] [quad_waypoint_follower]: scenario 'quad_square_10m': 4 waypoints, link mavros, log -> logs/hils/hils_quad/run02.csv
+[INFO] [1796637808.633878204] [quad_waypoint_follower]: [   1.1s] phase WAIT -> PREARM
+[INFO] [1796637811.383928710] [quad_waypoint_follower]: [   3.8s] phase PREARM -> TAKEOFF
+[INFO] [1796637818.384725744] [quad_waypoint_follower]: [  10.8s] phase TAKEOFF -> WAYPOINTS
+[INFO] [1796637823.184125664] [quad_waypoint_follower]: [  15.6s] waypoint 0 reached
+[INFO] [1796637827.733993633] [quad_waypoint_follower]: [  20.2s] waypoint 1 reached
+[INFO] [1796637832.184548418] [quad_waypoint_follower]: [  24.6s] waypoint 2 reached
+[INFO] [1796637840.433755840] [quad_waypoint_follower]: [  32.9s] waypoint 3 reached
+[INFO] [1796637840.434360195] [quad_waypoint_follower]: [  32.9s] phase WAYPOINTS -> LAND
+[INFO] [1796637852.484408780] [quad_waypoint_follower]: [  44.9s] touchdown detected (z/vz criterion); forcing disarm because PX4's land detector did not auto-disarm
+[INFO] [1796637853.384555187] [quad_waypoint_follower]: finished, completed=True; wrote logs/hils/hils_quad/run02.csv

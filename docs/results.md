@@ -282,4 +282,67 @@ completed 5/5 vs 5/5; runs used 5 vs 5
 - Fixed-wing wind/noise batches fly without airspeed (SITL limitation, F3), so they do not represent an aircraft
   with a working airspeed sensor in wind.
 - N = 5 per condition.
+- HILS (§8) was done on one older board (Pixhawk 1 / FMUv3), with the SIH model only, for one session: quadrotor N = 5, fixed-wing no completed mission.
 - Quadrotor metrics depend on the acceptance rule (0.5 m sphere, 1 s hold, Q5).
+
+## 8. HILS on a real flight controller (Pixhawk 1, 2026-12-07)
+
+**Hardware and firmware.**
+- **Board:** a lab Pixhawk 1, FMUv3 class (STM32F427 rev 3, 168 MHz, 2 MB flash).
+- **Firmware:** it arrived running ArduCopter 4.7.3, and PX4 v1.15.4 was flashed for the tests. PX4 v1.15.4 has
+  no official FMUv3 binary, so `px4_fmu-v3_default` was built from the same source tree as the SITL runs (99.2 %
+  flash used; SIH included).
+- **Afterwards:** the board was given back running ArduCopter 4.7.3 with its parameters restored
+  (`experiments/hils/restore_ardupilot.py`). 1010/1018 parameters are identical; the other 8 are re-measured at
+  boot (gyro offsets, ground pressure) or depend on hardware not connected (2nd compass).
+
+**Setup.**
+- **Mode:** HILS-SIH, where the vehicle physics and sensors run on the board and the mission node runs on the
+  laptop over MAVROS/USB.
+- **Procedure:** `docs/hils_quickstart.md`, with one fresh board boot (and ULog) per run.
+- **Baseline:** results are compared with SILS-SIH, the same SIH model running in SITL.
+
+### 8.1 Quadrotor: `hils_quad` vs `quad_sih`
+
+5/5 missions completed and landed. All 5 runs were paired with their board ULog (worst time-fit residual 0.022 m).
+
+completed 5/5, landed 5/5 vs 5/5, landed 5/5; runs used 5 vs 5
+| Metric | Reference mean ± std | Compared mean ± std | Difference | Effect size d | η (5 %) | η (spread) |
+|---|---|---|---|---|---|---|
+| Mission time [s] | 19.86 ± 1.95 | 24.39 ± 5.62 | +4.53 (+23 %) | 1.1 | 0.16 | 0.54 (Kp 20 %) |
+| True cross-track, mean |.| [m] | 0.52 ± 0.09 | 0.42 ± 0.17 | -0.10 (-20 %) | -0.7 | 0.19 | 0.81 (Kp 36 %) |
+| True altitude error, mean |.| [m] | 0.11 ± 0.06 | 0.31 ± 0.06 | +0.19 (+173 %) | 3.3 | 0.02 | 0.42 (Kp 108 %) |
+| Horizontal estimation error [m] | 0.15 ± 0.01 | 0.17 ± 0.05 | +0.02 (+14 %) | 0.6 | 0.26 | 0.63 (Kp 15 %) |
+| Vertical estimation error, mean |.| [m] | 0.10 ± 0.06 | 0.34 ± 0.08 | +0.24 (+231 %) | 3.4 | 0.02 | 0.34 (Kp 111 %) |
+| **combined (RMS) / worst** | | | | | 0.16 / 0.02 | 0.57 / 0.34 |
+
+**Findings:**
+- **Same outcome:** the mission outcome is identical (5/5 completed, all 4 waypoints) and the horizontal tracking
+  agrees: true cross-track 0.52 vs 0.42 m, effect size 0.7, η (spread) 0.81.
+- **Faster missions on the board:** 19.9 vs 24.4 s, because the SILS runs vary more (σ 5.6 s).
+- **Vertical errors:** HILS has smaller true-altitude and vertical estimation errors (0.11 vs 0.31 m and
+  0.10 vs 0.34 m, d ≈ 3.3). These are the only metrics that clearly separate the two setups; η (spread) is 0.42
+  and 0.34, below the 0.6 credibility threshold.
+- **Likely cause of the vertical difference:** the barometer/height-sensor path differs between SITL and the
+  board's SIH (SITL uses its own sensor simulators for these, `SENS_EN_BAROSIM`). This is not verified per sensor.
+- **CPU and logging:** CPU load on the F4 was about 55–65 % with SIH and the controllers running. The logger
+  reported short dropouts (2 × < 20 ms) at idle.
+
+### 8.2 Fixed-wing: no completed mission (negative result)
+
+Airframe 1101 (`rc_plane_sih.hil`) never completed a mission on the Pixhawk 1. Diagnosed from the board ULogs
+(kept in `~/px4_work/hils_logs/hils_fw_failed/`, not in the repository):
+
+| Elevator configuration | What happened |
+|---|---|
+| `CA_SV_CS1_TRQ_P −1` (the SILS fix) on top of 1101's `HIL_ACT_REV 2` | Elevator reversed twice. Lifted off after 3 s at 10 m/s, then a nose-up command gave true pitch −13°; EKF2 pitch ran to −88° within 0.6 s; "Attitude failure (pitch)"; disarmed by failsafe. This is the same symptom as unmodified SILS (§4, step 3). |
+| 1101 default (`HIL_ACT_REV 2` reverses output 2 in `mixer_module.cpp`, i.e. the same effective elevator sign as `fw_sih`) | Accelerated to 11.3–12.4 m/s with full throttle and full nose-up elevator, but never lifted off: rolled 2 km in 180 s, then the takeoff timed out. SIH holds a fixed-wing on the ground at 0° pitch (`sih.cpp` "fake ground"), so liftoff depends on lift at 0° pitch alone. In SILS the same model lifts off at about 12 m/s. |
+
+**Findings:**
+- **Fixed-wing HILS-SIH:** the runway takeoff of SIH's 0.3 kg aircraft is marginal at the airspeed where it lifts
+  off, and on this board it stays on the ground.
+- **Not tested:** a launch-style takeoff (`RWTO_TKOFF 0`) or more thrust (`SIH_T_MAX`) might fly. Both change the
+  takeoff relative to `fw_sih`, so neither was tried in the time the board was available.
+- **Why it matters:** this is a real SILS/HILS disagreement. The same model and airframe parameters behave
+  differently on the flight controller, so the fixed-wing SILS result does not transfer to HILS without changing
+  the takeoff.

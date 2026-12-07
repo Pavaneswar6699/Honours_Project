@@ -1,0 +1,99 @@
+{
+  "runs": 5,
+  "completed_runs": 5,
+  "waypoints_reached": {
+    "mean": 4.0,
+    "std": 0.0,
+    "min": 4,
+    "max": 4
+  },
+  "mission_time_s": {
+    "mean": 19.8599686452013,
+    "std": 1.953781846338986,
+    "min": 18.400390075003088,
+    "max": 22.049584136002522
+  },
+  "xtrack_mean_m": {
+    "mean": 0.38200030811791513,
+    "std": 0.06319673440285396,
+    "min": 0.2757357630979499,
+    "max": 0.43278888888888883
+  },
+  "xtrack_rms_m": {
+    "mean": 0.46329662670622385,
+    "std": 0.06270642871233129,
+    "min": 0.3568261275891889,
+    "max": 0.5136897607751232
+  },
+  "xtrack_max_m": {
+    "mean": 0.86364,
+    "std": 0.06396544379584963,
+    "min": 0.7577,
+    "max": 0.9199
+  },
+  "alt_mean_m": {
+    "mean": 0.06997654914374016,
+    "std": 0.003995715205742558,
+    "min": 0.06375934959349594,
+    "max": 0.07479183673469388
+  },
+  "alt_max_m": {
+    "mean": 0.26378,
+    "std": 0.012945153533272608,
+    "min": 0.2483,
+    "max": 0.2781
+  },
+  "hdg_mean_rad": {
+    "mean": 0.2144373386060952,
+    "std": 0.014826933265879888,
+    "min": 0.19817052154195008,
+    "max": 0.22597777777777778
+  },
+  "duration_s": {
+    "mean": 44.6312,
+    "std": 1.9309091640986116,
+    "min": 42.751,
+    "max": 47.452
+  },
+  "xtrack_mean_after1_m": {
+    "mean": 0.4853311099121972,
+    "std": 0.08868191944129783,
+    "min": 0.3378901449275363,
+    "max": 0.5530047101449276
+  },
+  "xtrack_max_after1_m": {
+    "mean": 0.86364,
+    "std": 0.06396544379584963,
+    "min": 0.7577,
+    "max": 0.9199
+  },
+  "alt_mean_after1_m": {
+    "mean": 0.08242657410345922,
+    "std": 0.0036111959510975924,
+    "min": 0.07721884057971015,
+    "max": 0.08529913043478261
+  },
+  "alt_max_after1_m": {
+    "mean": 0.26378,
+    "std": 0.012945153533272608,
+    "min": 0.2483,
+    "max": 0.2781
+  },
+  "px4_data_lost": {
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "batch": "hils_quad",
+  "requested_runs": 5,
+  "failures": [],
+  "conditions": {
+    "scenario": "experiments/sils/scenarios/quad_square.json",
+    "hils": true,
+    "link": "mavros",
+    "fcu_url": "serial:///dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00:921600",
+    "board_info": "port: /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v2.x_0-if00\nnsh: sysinit: fopen failed: No such file or directory\nNuttShell (NSH) NuttX-10.3.0\nHW arch: PX4_FMU_V3\nHW type: V2M\nHW version: 0x9000A\nHW revision: 0x000\nPX4 git-hash: 99c40407ffd7ac184e2d7b4b293f36f10fe561ef\nPX4 version: Release 1.15.4 (17761535)\nOS: NuttX\nOS version: Release 10.3.0 (167969023)\nOS git-hash: 5d74bc138955e6f010a38e0f87f34e9a9019aecc\nBuild datetime: Dec  7 2026 09:51:12\nBuild uri: localhost\nBuild variant: default\nToolchain: GNU GCC, 9.3.1 20200408 (release)\nPX4GUID: 000100000000393638313538510e0033003a\nMCU: STM32F42x, rev. 3\n  SYS_AUTOSTART    1100\n  SYS_HITL         2\n  SIH_VEHICLE_TYPE 0\n  COM_RC_IN_MODE   1\n  CBRK_USB_CHK     197848\n  NAV_DLL_ACT      0\n  SDLOG_MODE       1\n  SDLOG_PROFILE    131\n  EKF2_REQ_GPS_H   0.5000\n  CA_SV_CS1_TRQ_P  0.0000\n  FW_USE_AIRSPD    1",
+    "reboot_between_runs": true
+  }
+}

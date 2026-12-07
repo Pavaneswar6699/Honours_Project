@@ -10,7 +10,7 @@
 # fcu_url format and px4.launch: https://github.com/mavlink/mavros/blob/ros2/mavros/README.md
 CONT=${CONT:-uav_px4}
 if [ ! -f /.dockerenv ]; then
-    exec docker exec -i "$CONT" bash -s -- "$@" < "${BASH_SOURCE[0]}"
+    exec docker exec -i ${FCU_URL:+-e FCU_URL="$FCU_URL"} "$CONT" bash -s -- "$@" < "${BASH_SOURCE[0]}"
 fi
 FCU_URL=${FCU_URL:-udp://:14540@127.0.0.1:14580}
 source /opt/ros/humble/setup.bash

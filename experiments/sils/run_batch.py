@@ -174,8 +174,9 @@ def run_once(vehicle, scenario, batch, i, world_file=None, params=None, inflight
         stop_sitl()
 
 
-def row_from(tag, rc_ok, batch):
-    base = os.path.join(ROOT, "logs", "sils", batch, tag)
+def row_from(tag, rc_ok, batch, log_kind="sils"):
+    """log_kind: 'sils' (logs/sils/<batch>) or 'hils' (logs/hils/<batch>, experiments/hils/run_hils.py)."""
+    base = os.path.join(ROOT, "logs", log_kind, batch, tag)
     if not (os.path.exists(base + ".csv") and os.path.exists(base + "_events.json")):
         return None
     s = summarize(base + ".csv", base + "_events.json")

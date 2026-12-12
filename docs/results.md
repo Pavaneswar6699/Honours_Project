@@ -99,7 +99,7 @@ reference). The wind acted identically (thrust-direction east component −0.058
 | true cross-track after leg 1 | 0.32 ± 0.04 m | 0.25 ± 0.01 m |
 
 With the barometer as height reference every landing in wind was detected; with GPS as reference half were not.
-This supports (does not prove, n = 4 + 5; one-sided Fisher exact p ≈ 0.05) that the missed landings come from
+This supports (does not prove, n = 4 + 5; one-sided Fisher exact p ≈ 0.17) that the missed landings come from
 EKF2 following simulated GPS height on the ground (Q4). It also means PX4's default height reference (`EKF2_HGT_REF` default 1 = GPS,
 `src/modules/ekf2/module.yaml`; not overridden by airframes 4001/4003) is a setting that changes test outcomes and
 has to be reported with the results.

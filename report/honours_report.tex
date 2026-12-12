@@ -1,0 +1,950 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---- fill these in -------------------------------------------------------
+\newcommand{\studentname}{Nelagonda Pavaneswar}
+\newcommand{\rollno}{2024102063}
+\newcommand{\reportdate}{December 12, 2026}
+% --------------------------------------------------------------------------
+
+\newcommand{\batch}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{Honours Report -- M26}\\[6pt]
+\large Simulation and Hardware-in-the-Loop Validation of Quadrotor and\\ Fixed-Wing UAV Navigation Using RflySim and ROS}
+\author{\studentname\\[2pt]\rollno\\[6pt]
+\small EC9.302 ECE-Honours Project 1 \quad Advisor: Dr.\ Harikumar Kandath}
+\date{\reportdate}
+
+\begin{document}
+\maketitle
+
+\section*{Objectives:}
+\begin{itemize}
+  \item Studying the simulation tools for UAV testing (PX4, Gazebo, ROS~2 and RflySim) and how Software-in-the-Loop
+        and Hardware-in-the-Loop tests are built with them
+  \item Implementing Software-in-the-Loop Simulation (SILS) of waypoint navigation for a quadrotor and a
+        fixed-wing aircraft, and testing it under wind, sensor noise, a second link and a second dynamics model
+  \item Performing Hardware-in-the-Loop Simulation (HILS) of the same missions on a Pixhawk flight controller
+  \item Evaluating and comparing the navigation performance across the test setups with simulation-credibility
+        indices
+\end{itemize}
+
+% ==========================================================================
+\section{Introduction and Literature Review}
+\subsection{Background}
+An autopilot is tested in simulation long before it flies, and there are two usual ways to do it. In
+\textbf{Software-in-the-Loop (SIL or SITL)}, the autopilot code is compiled for a PC and runs as an ordinary
+program next to a physics simulator, so the whole loop sits on one computer. In
+\textbf{Hardware-in-the-Loop (HIL or HITL)}, the firmware runs on the real flight controller and only the vehicle
+and its sensors are simulated. HIL adds the real processor, its timing and the serial link to the test.
+
+A simulation test is worth something only if its result still holds at the next stage. That was the starting
+point for this project. I built one test framework that flies the same waypoint missions with a quadrotor and a
+fixed-wing aircraft in both setups, and then measured how far the results agree.
+
+\subsection{Related work}
+I read 33 papers along with the official documentation for PX4, Gazebo, ROS and RflySim. These are the parts
+that shaped this project:
+\begin{itemize}
+  \item \textbf{RflySim} is a model-based-design platform from Beihang University for SIL and HIL testing of PX4
+        autopilots~\cite{dai2021rflysim,wang2021rflysim,dai2025toolchain}. Its largest dataset, RflyMAD, has 2566 SIL,
+        2566 HIL and 497 real multicopter flights, but it was built for fault diagnosis, not
+        navigation~\cite{le2023rflymad}. Section~\ref{sec:rflysim} covers RflySim in detail.
+  \item \textbf{Credibility indices.} Dai \textit{et al.}~\cite{dai2019credibility} turn any error into a score
+        $\eta$ between 0 and 1 with a pass mark of 0.6, so that errors in different quantities can be put on one
+        scale. I use their method in Section~\ref{sec:cred}.
+  \item \textbf{Simulation vs real flight.} AirSim~\cite{shah2017airsim} and a PX4--Gazebo digital
+        twin~\cite{loyaga2025bridging} each fly one or two missions and compare them mostly by eye on plots.
+  \item \textbf{Fixed-wing guidance} is usually judged by cross-track error in
+        wind~\cite{park2004l1,stastny2019flying,sujit2014survey}. PX4's lateral guidance (NPFG) comes
+        from~\cite{stastny2019flying}.
+  \item \textbf{The HIL link matters.} Nguyen and Ha~\cite{nguyen2018hil} point out that a HIL result depends on the
+        model and also on how signals are passed between simulator and board.
+\end{itemize}
+
+\subsection{Research gaps}
+From the review I noted five gaps:
+\begin{enumerate}[label=\textbf{G\arabic*}]
+  \item How well SIL and HIL agree on \emph{navigation} metrics is rarely measured.
+  \item Normalised credibility indices have not been used for PX4 SITL-vs-HIL comparisons, or for fixed-wing aircraft.
+  \item Fixed-wing SIL/HIL work is scarce, and in RflySim every peer-reviewed evaluation I found is a multicopter
+        or swarm study.
+  \item Classic HIL usually uses a different simulator from the SIL stage, so hardware effects and simulator
+        differences get mixed together.
+  \item Papers rarely repeat runs under random disturbances; most show one or two flights.
+\end{enumerate}
+
+\noindent This led to the question the project tries to answer: \emph{for PX4 waypoint navigation of a quadrotor and
+a fixed-wing aircraft, how closely do HILS results agree with SILS results over repeated runs with wind and
+sensor noise, when hardware effects are kept apart from differences in the dynamics model?}
+
+% ==========================================================================
+\section{Building the SILS Test Framework}
+\subsection{Software stack}
+ROS~2 Humble is built for Ubuntu 22.04 while my laptop runs Ubuntu 24.04, so I put ROS, PX4 and Gazebo in a
+Docker container and left the host system alone. Table~\ref{tab:stack} gives the versions.
+
+\begin{table}[H]
+\centering\small
+\caption{Software stack (checked on the test machine).}
+\label{tab:stack}
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}
+\toprule
+Component & Version \\
+\midrule
+Autopilot & PX4-Autopilot v1.15.4, SITL target \texttt{px4\_sitl\_default} \\
+Simulator & Gazebo (gz sim 7.9.0); PX4 SIH (built-in) \\
+Middleware & ROS~2 Humble (Ubuntu 22.04 container) \\
+PX4--ROS~2 bridges & Micro XRCE-DDS Agent 2.4.2 (\texttt{px4\_msgs} \texttt{release/1.15}); MAVROS 2.17.0 \\
+Vehicles & quadrotor \texttt{x500} (airframe 4001), fixed-wing \texttt{rc\_cessna} (airframe 4003) \\
+Analysis & Python 3.12, NumPy, Matplotlib, pyulog \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:arch} shows how the parts fit together. The only code I wrote that sits inside the control loop
+is the waypoint node. It can talk to PX4 in two ways. \textbf{uXRCE-DDS} is PX4's own ROS~2 bridge (the
+\texttt{/fmu/in/*} and \texttt{/fmu/out/*} topics). \textbf{MAVROS} is the MAVLink bridge, and it is the one
+RflySim and the HILS board need. I wrapped both in a single class (\texttt{navigation/px4\_links.py}), so the
+navigation code does not change with the link.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,font=\small,minimum height=1.0cm,text width=3.2cm,fill=white},
+  arr/.style={-{Stealth},thick},
+  lbl/.style={font=\scriptsize,align=center}]
+  \node[box] (node) {ROS~2\\waypoint node\\(quad / fixed-wing)};
+  \node[box,right=1.2cm of node,text width=2.4cm] (link) {uXRCE-DDS\\agent \emph{or}\\MAVROS};
+  \node[box,right=1.9cm of link] (px4) {PX4 v1.15.4\\EKF2 + controllers};
+  \node[box,below=1.4cm of px4] (sim) {Gazebo (x500, rc\_cessna)\\\emph{or} PX4 SIH};
+  \node[box,below=3.3cm of node,text width=3.6cm] (ana) {Host analysis:\\metrics, ground truth, plots};
+  \draw[arr] ([yshift=5pt]node.east) -- node[lbl,above]{setpoints} ([yshift=5pt]link.west);
+  \draw[arr] ([yshift=-5pt]link.west) -- node[lbl,below]{state} ([yshift=-5pt]node.east);
+  \draw[arr,<->] (link) -- node[lbl,above]{DDS /\\MAVLink} (px4);
+  \draw[arr,<->] (px4) -- node[lbl,right]{sensors /\\actuators} (sim);
+  \draw[arr] (px4.south west) -- node[lbl,above,sloped]{ULog (incl. ground truth)} (ana.north east);
+  \draw[arr] (node) -- node[lbl,left]{CSV 20 Hz,\\events} (ana);
+  \begin{scope}[on background layer]
+    \node[draw,dashed,gray,fit=(node)(link)(px4)(sim),inner sep=8pt,label={[font=\scriptsize,gray]north:Docker container (Ubuntu 22.04, ROS~2 Humble)}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{SILS architecture. In HILS, PX4 and SIH move onto the flight controller and the link becomes MAVROS over
+USB; the rest stays the same.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Test harness}
+A navigation test has to give the same answer when it is repeated, so the harness
+(\texttt{experiments/sils/run\_batch.py}) follows a few fixed rules.
+\begin{itemize}
+  \item \textbf{Every run starts from scratch.} PX4, Gazebo, the DDS agent and MAVROS are all stopped and
+        restarted before each run, and the parameters a test depends on are set again every time.
+  \item \textbf{A batch is five runs ($N=5$) of one condition.} A run counts as completed only if every waypoint
+        is reached before its timeout. Failed runs stay in the batch, since a failure is a result too.
+  \item \textbf{Watchdog.} If PX4's position stream stops for 2\,s, the run is ended and marked as a data loss. I
+        added this after one SITL run froze during landing and would otherwise have been counted as a success.
+  \item \textbf{One script for the campaign.} \texttt{run\_campaign.sh} flies all the batches in a row, which takes
+        about 100 minutes.
+\end{itemize}
+
+\subsection{Results}
+The framework works end to end. The first smoke tests reached 4/4 waypoints with both vehicles, and Gazebo kept a
+real-time factor of 0.995--0.999 in the custom world with wind and noise. Twenty unit tests cover the shared code
+(geometry, frame conversion, metrics, credibility indices, noise scaling and the ground-truth time fit). All of
+them pass, and none of them needs ROS to run.
+
+% ==========================================================================
+\section{Waypoint Navigation and Metrics}
+\subsection{Vehicle models}
+\paragraph{Quadrotor.} I treat the quadrotor as a rigid body with position $\mathbf p$, velocity $\mathbf v$,
+attitude $R\in SO(3)$ and body rate $\boldsymbol\omega$. It is driven by the total thrust $T$ and the torques
+$\boldsymbol\tau$ (NED frame)~\cite{mahony2012multirotor}:
+\begin{equation}
+\dot{\mathbf p}=\mathbf v,\qquad m\dot{\mathbf v}=mg\,\mathbf e_3-T R\,\mathbf e_3,\qquad
+\dot R=R\,[\boldsymbol\omega]_\times,\qquad J\dot{\boldsymbol\omega}=-\boldsymbol\omega\times J\boldsymbol\omega+\boldsymbol\tau .
+\end{equation}
+A quadrotor can stop and hover, so each of its waypoints is a point to reach and then hold.
+
+\paragraph{Fixed-wing.} A fixed-wing aircraft cannot stop. It has a minimum airspeed and a limited turn radius, so
+it flies \emph{through} its waypoints instead of holding them. PX4 splits fixed-wing control into two
+parts~\cite{px4fwtuning}.
+\begin{itemize}
+  \item \textbf{NPFG} does the lateral path following. It grew out of L1 guidance~\cite{park2004l1}, which aims at a
+        point a distance $L_1$ ahead on the path and commands the lateral acceleration
+        \begin{equation} a_{s}=\frac{2V^2}{L_1}\sin\eta , \end{equation}
+        where $V$ is the ground speed and $\eta$ is the angle between the velocity and the line to that point. Close
+        to a straight line this acts like a PD controller on cross-track error. NPFG adds handling of
+        wind~\cite{stastny2019flying}.
+  \item \textbf{TECS} handles altitude and airspeed together through the aircraft's total energy, using pitch and throttle.
+\end{itemize}
+
+\subsection{Offboard waypoint nodes}
+I wrote one node per vehicle, each a small ROS~2 (rclpy) state machine. They fly in PX4's \emph{offboard} mode,
+which needs a setpoint stream faster than 2\,Hz~\cite{px4offboard}, and they log PX4's estimate at 20\,Hz.
+Waypoints are written relative to the arming point and converted to PX4's local NED frame once the vehicle is
+armed. Table~\ref{tab:scen} gives the two missions.
+
+\begin{table}[H]
+\centering\small
+\caption{Missions flown by the two vehicles.}
+\label{tab:scen}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+ & Quadrotor (\texttt{quad\_square}) & Fixed-wing (\texttt{fw\_rectangle}) \\
+\midrule
+Route & 10\,m square at 5\,m height & 300\,m $\times$ 200\,m rectangle at 40\,m \\
+Takeoff & offboard climb to 5\,m & PX4 runway takeoff to 30\,m, then offboard \\
+Acceptance & inside a 0.5\,m sphere, held for 1\,s & within 30\,m horizontally / 10\,m vertically, fly-through \\
+Setpoint & position (+ yaw) & position + velocity along the leg (path following) \\
+Speed & PX4 defaults & 15\,m/s cruise \\
+End & land and disarm & return-to-launch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Metrics}
+For a leg from waypoint $\mathbf a$ to waypoint $\mathbf b$, the signed cross-track error at horizontal position
+$\mathbf p$ is
+\begin{equation}
+e_{ct}=\frac{(\mathbf b-\mathbf a)\times(\mathbf p-\mathbf a)}{\lVert\mathbf b-\mathbf a\rVert}.
+\end{equation}
+For every run I record:
+\begin{itemize}
+  \item waypoint completion, and the mission time from the first waypoint becoming active to the last one being reached;
+  \item cross-track error (mean of $|e_{ct}|$, RMS and maximum);
+  \item altitude error ($z-z_{wp}$) and heading error;
+  \item estimation error, i.e.\ PX4's estimate minus the true state, horizontally and vertically.
+\end{itemize}
+Cross-track and altitude errors are taken \emph{after the first leg}, so the climb-out from takeoff onto the
+route does not count.
+
+\subsection{Ground truth from the ULog}
+The node only ever sees PX4's \emph{estimate} of where the vehicle is. If that estimate is off, every metric
+computed from it is off in the same way, and nothing in the node's log would show it. Luckily the SITL log (ULog)
+also stores the simulator's true state, so I wrote \texttt{groundtruth.py} to recompute every metric from it. This
+needs two alignments.
+\begin{itemize}
+  \item \textbf{Time.} The node logs wall-clock time, while the ULog uses simulation time. I map one onto the other
+        with
+        \begin{equation}t_{\text{ulog}}=a\,t_{\text{csv}}+c ,\end{equation}
+        fitting $a$ and $c$ by matching the node's logged estimate against the ULog's estimate, starting 1\,s before
+        arming. The residual of this fit also tells me whether the right log was paired with the run; runs with a
+        residual above 0.5\,m are dropped. The fit gives $a\approx0.99$ for Gazebo and $\approx0.97$ for SIH, so
+        both simulation clocks run a little slower than real time.
+  \item \textbf{Frame.} The horizontal offset between PX4's local frame and the truth frame comes from their
+        reference latitude and longitude. The vertical offset is taken from the 2\,s before arming.
+\end{itemize}
+
+\subsection{Results}
+Ground truth could be used for almost every run. The worst time-fit residual in each batch was between 0.01 and
+0.13\,m for Gazebo with DDS, and at most 0.30\,m for SIH.
+
+The more interesting result is that \textbf{the autopilot's estimate under-reports the error}. In every quadrotor
+batch the true errors are larger than the ones computed from the estimate. With sensor noise multiplied by 10, the
+true altitude error is $2.14\pm1.15$\,m, but the estimate says $0.54\pm0.26$\,m (Table~\ref{tab:quad}). A test that
+only logs the autopilot's estimate, which is what ROS-side logging normally does, would show the vehicle on its
+route when it is not. For this reason every comparison in the rest of the report uses ground truth.
+
+% ==========================================================================
+\section{SILS Test Campaign: Wind, Noise, Link and Model}
+\subsection{Test conditions}
+Each test condition changes one thing compared with the nominal batch and leaves everything else as it was:
+\begin{itemize}
+  \item \textbf{Wind:} a steady 5\,m/s wind from the west (blowing east), added to a copy of PX4's Gazebo world.
+        The world does not load a wind plugin, so I had to check that the wind really reaches the vehicle (below).
+  \item \textbf{Sensor noise $\times10$:} every IMU and barometer noise standard deviation in the model file is
+        multiplied by 10. GPS and magnetometer come from PX4's own sensor simulators and are left as they are.
+  \item \textbf{Link:} MAVROS in place of uXRCE-DDS.
+  \item \textbf{Dynamics model:} PX4's built-in SIH model in place of Gazebo (Section~\ref{sec:sih}).
+\end{itemize}
+
+\paragraph{Does the wind act?} A multicopter holding its position in a steady wind has to tilt its thrust into the
+wind. I took the true attitude from the ULog and computed the mean east component of the thrust direction. It was
+between 0.000 and $-0.001$ in all five calm runs, and between $-0.058$ and $-0.059$ in all four wind runs that
+flew. That is a tilt of about $3.4^\circ$ to the west, into the wind, so the wind does act on the vehicle.
+
+\paragraph{Fixed-wing airspeed in wind.} While setting up the fixed-wing wind runs I found that PX4 v1.15.4 SITL
+computes the simulated airspeed from the \emph{ground} velocity and ignores the wind (I checked this in
+\texttt{SensorAirspeedSim.cpp}). In a 5\,m/s wind the airspeed reading can therefore be off by up to 5\,m/s. To
+avoid this, the fixed-wing wind and noise batches turn the airspeed sensor off after takeoff
+(\texttt{FW\_USE\_AIRSPD=0}). I compare them with a control batch that has the same setting and no wind
+(\batch{fw_inflight_wind0}).
+
+\subsection{Results: quadrotor}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Quadrotor SILS campaign (mean $\pm$ std over runs; errors in metres, after leg 1).
+``Est.'' is computed from PX4's estimate, ``true'' from ground truth.}
+\label{tab:quad}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+Batch & Condition & Done & Time [s] & XTE est. & XTE true & Alt.\ est. & Alt.\ true & Vert.\ est.\ err. \\
+\midrule
+\batch{quad_wind0}       & nominal (Gazebo)   & 5/5 & $14.18\pm0.77$  & $0.16\pm0.02$ & $0.25\pm0.04$ & $0.08\pm0.03$ & $0.21\pm0.08$ & $0.16\pm0.07$ \\
+\batch{quad_wind5E}      & wind 5\,m/s E      & 4/5 & $14.10\pm0.44$  & $0.22\pm0.01$ & $0.32\pm0.04$ & $0.10\pm0.04$ & $0.44\pm0.21$ & $0.47\pm0.19$ \\
+\batch{quad_noise10}     & noise $\times10$   & 5/5 & $35.83\pm10.38$ & $0.21\pm0.04$ & $0.31\pm0.06$ & $0.54\pm0.26$ & $2.14\pm1.15$ & $1.56\pm0.75$ \\
+\batch{quad_wind5E_baro} & wind, baro height  & 5/5 & $14.31\pm0.63$  & $0.21\pm0.02$ & $0.25\pm0.01$ & $0.10\pm0.06$ & $0.30\pm0.20$ & $0.33\pm0.20$ \\
+\batch{quad_sih}         & PX4 SIH model      & 5/5 & $24.39\pm5.62$  & $0.36\pm0.10$ & $0.42\pm0.17$ & $0.12\pm0.03$ & $0.31\pm0.06$ & $0.34\pm0.08$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{campaign_quadrotor.png}
+\caption{Quadrotor SILS campaign: mean $\pm$ std per condition (completed/requested runs in brackets).}
+\label{fig:campquad}
+\end{figure}
+
+In the \textbf{nominal} batch all 5 runs completed and landed. The true cross-track error was 0.25\,m, half of the
+0.5\,m acceptance radius, and the mission took $14.2\pm0.8$\,s (Figure~\ref{fig:quadoverlay}).
+
+With \textbf{5\,m/s wind}, 4 of 5 runs completed. Run 5 never took off: PX4 sent no data in the first 30\,s, which
+is a problem with the simulation setup and not with the navigation. In the runs that flew, horizontal tracking
+got only slightly worse (true cross-track 0.32\,m against 0.25\,m), while the vertical errors roughly doubled.
+
+The wind runs also showed something I did not expect: \textbf{missed landings}. In 2 of the 4 wind runs the vehicle
+was already on the ground (true height 0.01\,m), but EKF2 still put it 0.6--1.6\,m in the air. The land detector
+never triggered and PX4 never disarmed. By default EKF2 takes its height from GPS (\texttt{EKF2\_HGT\_REF=1}), so
+I flew one more batch with the barometer as the height reference (\batch{quad_wind5E_baro}). This time all
+\textbf{5/5} runs landed, against 2/4 before. With only nine runs this is a strong hint rather than proof (a
+one-sided Fisher exact test gives $p\approx0.17$), but it is enough to show that a default PX4 setting can change
+the outcome of a test, so it has to be stated along with the results.
+
+With \textbf{sensor noise $\times10$}, the missions took much longer: 35.8\,s instead of 14.2\,s. The reason is the
+acceptance rule. Every time the noisy vehicle drifts out of the 0.5\,m sphere, the 1\,s hold timer starts again.
+The average number of exits per waypoint went up from 1.05 to 1.60, and the longest time to accept a waypoint went
+from 5.3\,s to 33.9\,s. This says as much about the acceptance rule as about the vehicle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{quad_wind0_overlay.png}
+\caption{Quadrotor, nominal batch: ground tracks of all five runs (left) and $|$cross-track error$|$ over time (right).}
+\label{fig:quadoverlay}
+\end{figure}
+
+\subsection{Results: fixed-wing}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Fixed-wing SILS campaign (mean $\pm$ std; errors in metres, after leg 1).}
+\label{tab:fw}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+Batch & Condition & Done & Time [s] & XTE est. & XTE true & Alt.\ est. & Alt.\ true & Vert.\ est.\ err. \\
+\midrule
+\batch{fw_wind0}            & nominal (Gazebo)      & 5/5 & $71.54\pm0.16$   & $4.73\pm0.10$ & $4.79\pm0.11$ & $1.14\pm0.14$ & $1.27\pm0.36$ & $0.20\pm0.10$ \\
+\batch{fw_mavros}           & MAVROS link           & 5/5 & $71.21\pm0.35$   & $4.81\pm0.10$ & $4.89\pm0.10$ & $1.10\pm0.33$ & $0.96\pm0.62$ & $0.31\pm0.10$ \\
+\batch{fw_inflight_wind0}   & airspeed off (control)& 5/5 & $104.94\pm1.33$  & $2.48\pm0.08$ & $2.62\pm0.08$ & $1.34\pm0.07$ & $1.03\pm0.21$ & $0.29\pm0.16$ \\
+\batch{fw_inflight_wind5E}  & + wind 5\,m/s E       & 5/5 & $134.72\pm14.92$ & $3.96\pm0.24$ & $4.21\pm0.24$ & $1.73\pm0.42$ & $0.90\pm0.41$ & $1.00\pm0.23$ \\
+\batch{fw_inflight_noise10} & + noise $\times10$    & 5/5 & $90.87\pm11.41$  & $3.99\pm1.33$ & $4.16\pm1.45$ & $1.39\pm0.83$ & $2.55\pm1.87$ & $1.85\pm0.70$ \\
+\batch{fw_sih}              & PX4 SIH (0.3\,kg)     & 5/5 & $74.55\pm0.23$   & $3.29\pm0.09$ & $3.41\pm0.12$ & $3.20\pm0.33$ & $3.74\pm0.54$ & $0.62\pm0.13$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fw_wind0_overlay.png}
+\caption{Fixed-wing, nominal batch. The cross-track peaks are at the corners: with a 30\,m fly-through radius the
+aircraft starts turning onto the next leg early.}
+\label{fig:fwoverlay}
+\end{figure}
+
+The \textbf{nominal} fixed-wing batch completed 5/5, and the mission time was very repeatable
+($71.54\pm0.16$\,s). The true cross-track error was 4.79\,m. Most of that comes from cutting the corners, which
+the 30\,m fly-through radius allows (Figure~\ref{fig:fwoverlay}), so the number describes the guidance geometry
+as much as the accuracy.
+
+The \textbf{MAVROS} batch matched the DDS batch to within 0.4\,s in mission time and 0.1\,m in cross-track. This
+was an important check, because RflySim and the HILS board both need MAVROS. Switching the link does not change
+the result.
+
+Turning the \textbf{airspeed sensor off} on its own already changes the flight a lot: the mission takes 104.9\,s
+instead of 71.5\,s. That is why I compare the wind and noise batches against this control batch and not against
+the nominal one.
+
+With \textbf{5\,m/s wind} the mission took 134.7\,s, against 104.9\,s for the control. Flying downwind, the ground
+speed was about 5\,m/s higher (14.0--14.6 against 9.2--9.3\,m/s), as expected. Flying upwind, the ground speed
+fell into two groups: 5.9--6.3\,m/s in three runs and 10.3--10.7\,m/s in the other two
+(Figure~\ref{fig:fwwind}). I have not yet found out why there are two groups.
+
+With \textbf{sensor noise $\times10$}, the true altitude error went up to 2.55\,m (control 1.03\,m) and the
+cross-track error scattered much more from run to run. Oddly, these missions were \emph{shorter} than the control.
+I have not looked into this yet.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{campaign_fixedwing.png}
+\caption{Fixed-wing SILS campaign: mean $\pm$ std per condition.}
+\label{fig:campfw}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fw_inflight_wind5E_overlay.png}
+\caption{Fixed-wing in 5\,m/s east wind (airspeed sensor off): ground tracks and cross-track error of the five runs.}
+\label{fig:fwwind}
+\end{figure}
+
+% ==========================================================================
+\section{PX4 SIH as SITL: the Baseline for HILS}
+\label{sec:sih}
+\subsection{Why SIH}
+Before going to hardware I had to decide which simulator the HILS tests would use. In PX4 v1.15, classic HITL
+only works with jMAVSim or Gazebo Classic, and there is no fixed-wing HITL airframe at all~\cite{px4hitl}. Using
+classic HITL would mean changing the simulator \emph{and} adding the hardware in the same step (gap G4), and then
+there is no way to tell which change caused a difference.
+
+PX4's \textbf{Simulation-In-Hardware (SIH)}~\cite{px4sih} avoids this. In SIH the vehicle model, the sensors, the
+estimator and the controllers all run on the flight controller itself. It supports both quadrotors and fixed-wing
+aircraft, and since v1.14 the same SIH code can also run as SITL on a PC. That gives a clean comparison in two
+steps:
+\[
+\underbrace{\text{SILS-Gazebo}\ \leftrightarrow\ \text{SILS-SIH}}_{\text{effect of the model}}
+\qquad\qquad
+\underbrace{\text{SILS-SIH}\ \leftrightarrow\ \text{HILS-SIH}}_{\text{effect of the hardware only}}
+\]
+
+\subsection{Three faults in PX4 v1.15.4's fixed-wing SIH}
+When I first flew the SIH fixed-wing (airframe 10041) without changes, it never left the ground. Going through the
+ULogs and the PX4 source, I found three separate faults. All three are fixed upstream in v1.16.0; the harness
+corrects them at run time for v1.15.4 (Table~\ref{tab:sihfaults}).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Fixed-wing SIH faults in PX4 v1.15.4 and how they were corrected.}
+\label{tab:sihfaults}
+\begin{tabularx}{\linewidth}{lXXl}
+\toprule
+Step & What happened & Cause & Correction \\
+\midrule
+unmodified & state becomes NaN 60\,ms after arming & airframe maps surfaces to outputs 2--5, SIH reads 0--3: the elevator drove the thrust & remap outputs 1--4 \\
++ output fix & rolls to $-18^\circ$ with the aileron saturated \emph{against} the roll & aileron torque sign wrong in airframe 10041 & \texttt{CA\_SV\_CS0\_TRQ\_R 0.5} \\
++ aileron fix & nose-up command pitches the model nose-down; EKF2 pitch diverges & \texttt{sih.cpp} applies the elevator with the opposite sign & \texttt{CA\_SV\_CS1\_TRQ\_P $-1$} \\
+all three & \textbf{mission completed} & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Results}
+The quadrotor SIH batch (\batch{quad_sih}) completed and landed 5/5. Compared with Gazebo, its missions were longer
+(24.4 against 14.2\,s) and its cross-track error larger (0.42 against 0.25\,m).
+
+With the three corrections, the fixed-wing SIH batch (\batch{fw_sih}) also completed 5/5. Its mission time was
+close to Gazebo (74.6\,s) and its track was tighter (3.41\,m), but its altitude error was about three times
+larger (3.74\,m). This is not surprising, since SIH's aircraft is a 0.3\,kg model and not the Gazebo
+\texttt{rc\_cessna}.
+
+SIH and Gazebo give clearly different results (Section~\ref{sec:cred}). For that reason I use the SILS-SIH
+batches, not the Gazebo ones, as the reference for HILS.
+
+% ==========================================================================
+\section{Agreement Between Test Setups: Credibility Indices}
+\label{sec:cred}
+\subsection{Method}
+Saying that two setups ``agree'' needs a number, so I followed Dai \textit{et al.}~\cite{dai2019credibility}. The
+error $e$ between a reference result $p_r$ and a compared result $p_s$ is mapped to
+\begin{equation}
+\eta=\frac{K\varepsilon}{\sqrt{(K\varepsilon)^2+e^2}}\in(0,1],\qquad
+K=\frac{\eta_{\text{pass}}}{\sqrt{1-\eta_{\text{pass}}^2}}=0.75,\qquad \varepsilon=K_p\,|p_r| .
+\end{equation}
+An index of $\eta=1$ means the two results are identical, and $\eta=0.6$ (the pass mark) means the difference is
+exactly the tolerance $\varepsilon$. For each pair of batches I compute $\eta$ for five metrics and combine them as
+$\eta_{\text{all}}=\sqrt{\tfrac1n\sum\eta_i^2}$. I also report the worst single value, $\eta_{\min}$, and the
+effect size $d$ (difference divided by the pooled standard deviation).
+
+I used two tolerances. The first is the paper's fixed $K_p=5\,\%$. The second is my own choice, a spread-based
+tolerance $K_p=\max(5\,\%,\,2\sigma_r/|\mu_r|)$. The idea behind it is that two setups should not ``fail'' over a
+difference smaller than the normal scatter between repeated runs of the reference.
+
+\subsection{Results}
+\begin{table}[H]
+\centering\small
+\caption{Combined ($\eta_{\text{all}}$) and worst ($\eta_{\min}$) indices over mission time, true cross-track,
+true altitude, horizontal and vertical estimation error. Pass mark 0.6.}
+\label{tab:cred}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcc}
+\toprule
+Reference $\rightarrow$ compared & What changes & $\eta_{\text{all}}/\eta_{\min}$ (5\,\%) & $\eta_{\text{all}}/\eta_{\min}$ (spread) \\
+\midrule
+\batch{fw_wind0} $\rightarrow$ \batch{fw_mavros} & link DDS $\rightarrow$ MAVROS & 0.66 / 0.07 & \textbf{0.86 / 0.74} \\
+\batch{quad_wind5E} $\rightarrow$ \batch{quad_wind5E_baro} & EKF2 height ref. GPS $\rightarrow$ baro & 0.44 / 0.12 & 0.86 / 0.68 \\
+\batch{fw_wind0} $\rightarrow$ \batch{fw_inflight_wind0} & airspeed sensor off & 0.37 / 0.08 & 0.69 / 0.08 \\
+\batch{quad_wind0} $\rightarrow$ \batch{quad_sih} & Gazebo $\rightarrow$ SIH (quad) & 0.08 / 0.04 & 0.45 / 0.11 \\
+\batch{fw_wind0} $\rightarrow$ \batch{fw_sih} & Gazebo $\rightarrow$ SIH (fixed-wing) & 0.31 / 0.02 & 0.35 / 0.11 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{The link agrees.} Mission time and cross-track score 0.87 or more under both tolerances. This supports
+using MAVROS for HILS and for RflySim.
+
+\paragraph{The dynamics model does not.} For both aircraft, Gazebo and SIH disagree. The quadrotor's mission time
+goes up by 72\,\%, and the fixed-wing's altitude error is 2.9 times larger. The autopilot and the mission are the
+same, but a different simulated aircraft gives different numbers. HILS-SIH therefore has to be compared with
+SILS-SIH, otherwise a model difference would be mistaken for a hardware effect.
+
+\paragraph{The index can pass when the test fails.} For the height-reference change, the combined index is 0.86,
+which looks like good agreement. Yet one batch landed in only 2 of its 4 flown runs and the other in 5/5. An index built on
+continuous metrics cannot see a yes/no outcome like a missed landing, so completion and landing rates must always
+be reported next to it.
+
+\paragraph{The fixed 5\,\% tolerance is too strict for small, noisy metrics.} The vertical estimation error is
+around 0.2\,m with a standard deviation of about 0.1\,m. A difference of only 0.1\,m already gives
+$\eta\approx0.07$, even though it is inside the scatter between repeated runs of the \emph{same} setup. In other
+words, the choice of tolerance decides the verdict, and it has to be stated with any credibility number.
+
+% ==========================================================================
+\section{HILS on a Real Flight Controller}
+\subsection{Hardware and set-up}
+For the HILS tests I used a Pixhawk~1 from the lab (FMUv3: STM32F427 rev 3, 168\,MHz, 2\,MB flash, MPU6000 IMU and
+MS5611 barometer). It came with ArduCopter 4.7.3 installed. PX4 v1.15.4 has no official FMUv3 binary, so I built
+\texttt{px4\_fmu-v3\_default} from the same source tree as the SITL runs. With SIH included it uses 99.2\,\% of the
+flash.
+
+The board runs in HILS-SIH mode with airframe 1100 for the quadrotor and 1101 for the plane. The vehicle physics
+and the sensors run on the board, and the same mission node as in SILS runs on the laptop, connected through MAVROS
+over USB. I rebooted the board before every run, which plays the same role as a fresh SITL start.
+
+Once the tests were done I put ArduCopter back on the board and restored its original parameters.
+
+\subsection{Results: quadrotor}
+\begin{table}[H]
+\centering\footnotesize
+\caption{HILS quadrotor (\texttt{hils\_quad}, reference) against SILS-SIH (\texttt{quad\_sih}). Both batches: 5/5 completed, 5/5 landed.}
+\label{tab:hils}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Metric & HILS & SILS-SIH & Difference & $d$ & $\eta$ (5\,\%) & $\eta$ (spread) \\
+\midrule
+Mission time [s]              & $19.86\pm1.95$ & $24.39\pm5.62$ & $+4.53$ ($+23\,\%$)  & 1.1 & 0.16 & 0.54 \\
+True cross-track [m]          & $0.52\pm0.09$  & $0.42\pm0.17$  & $-0.10$ ($-20\,\%$)  & $-0.7$ & 0.19 & \textbf{0.81} \\
+True altitude error [m]       & $0.11\pm0.06$  & $0.31\pm0.06$  & $+0.19$ ($+173\,\%$) & 3.3 & 0.02 & 0.42 \\
+Horiz.\ estimation error [m]  & $0.15\pm0.01$  & $0.17\pm0.05$  & $+0.02$ ($+14\,\%$)  & 0.6 & 0.26 & 0.63 \\
+Vert.\ estimation error [m]   & $0.10\pm0.06$  & $0.34\pm0.08$  & $+0.24$ ($+231\,\%$) & 3.4 & 0.02 & 0.34 \\
+\midrule
+\multicolumn{5}{l}{\textbf{combined / worst}} & 0.16 / 0.02 & 0.57 / 0.34 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hils_quad_overlay.png}
+\caption{HILS quadrotor on the Pixhawk~1: five runs. The straight diagonal lines start before arming, while SIH's
+estimate is still settling; they are not flown paths.}
+\label{fig:hils}
+\end{figure}
+
+On the board the quadrotor did the same thing as in SILS: all 5 missions completed (4 of 4 waypoints) and all 5
+landed. Every run was matched to its ULog from the board, with a worst time-fit residual of 0.022\,m.
+
+\textbf{Horizontal tracking agrees.} The true cross-track error was 0.52\,m on the board and 0.42\,m in SILS-SIH,
+with $d=0.7$ and $\eta=0.81$ under the spread-based tolerance.
+
+The missions were \textbf{shorter on the board} (19.9 against 24.4\,s). The SILS-SIH runs, however, scatter a lot
+($\sigma=5.6$\,s), so the gap is only about one pooled standard deviation.
+
+The \textbf{vertical errors are the one clear difference}. HILS has smaller altitude and vertical estimation errors
+($d\approx3.3$, and $\eta$ below the pass mark). My best guess is that the barometer and height path is not the
+same in the two cases: SITL uses its own sensor simulators, while the board uses SIH's. I have not checked this
+sensor by sensor, so it remains a guess.
+
+The board coped with the load. The F4 processor ran at about 55--65\,\% CPU with SIH and all the controllers.
+EKF2 took 613\,$\mu$s per update on average (2.6\,ms at worst, against a 10\,ms period), and the logger had two
+short dropouts of under 20\,ms each.
+
+\subsection{Results: fixed-wing (negative result)}
+The fixed-wing (airframe 1101) never finished a mission on the board. I tried two elevator settings.
+\begin{itemize}
+  \item \textbf{With the elevator fix from SILS}, applied on top of the airframe's own output reversal, the elevator
+        ended up reversed twice. The aircraft lifted off, pitched nose-down, and the failsafe disarmed it
+        (``attitude failure (pitch)''). This is the same thing that happened in unmodified SILS.
+  \item \textbf{With the airframe default}, which gives the same effective elevator sign as \batch{fw_sih}, the
+        aircraft reached 11.3--12.4\,m/s at full throttle and full nose-up elevator but never lifted off. It rolled
+        2\,km along the ground in 180\,s until the takeoff timed out. SIH holds a fixed-wing at $0^\circ$ pitch while
+        it is on the ground, so lift-off depends only on the lift at $0^\circ$. In SILS the same model lifts off at
+        about 12\,m/s.
+\end{itemize}
+So here SILS and HILS really do disagree. The same model with the same parameters behaves differently on the
+flight controller, and the fixed-wing SILS result does not carry over to HILS unless the takeoff is changed. A
+launch-style takeoff or more thrust would probably get it flying. Both would change the takeoff compared with
+\batch{fw_sih}, though, and I did not have the board long enough to try them.
+
+% ==========================================================================
+\section{RflySim: Platform Study and Integration Design}
+\label{sec:rflysim}
+RflySim was meant to be the second simulation platform of the project. I installed it on Windows, but the laptop I
+had could not run it, so I could not fly any missions in RflySim. This section is therefore a study of the platform
+from its papers and documentation, followed by how my framework would connect to it and the HITL results of a
+recent RflySim study.
+
+% --------------------------------------------------------------------------
+\subsection{The platform}
+RflySim is a model-based-design toolchain for PX4 and Pixhawk from the Reliable Flight Control Group at Beihang
+University~\cite{dai2025toolchain,wang2021rflysim}. For a single vehicle it has four parts~\cite{rflysimdocs}:
+\begin{itemize}
+  \item \textbf{CopterSim} computes the vehicle dynamics and passes messages between the other parts. It is mostly
+        CPU-bound.
+  \item \textbf{RflySim3D} draws the 3D scene and the camera images. It is GPU-bound, and when only the flight
+        control is tested it is just a display.
+  \item \textbf{PX4} runs either as SITL on the PC (in WSL or Docker, connected to CopterSim on TCP port 4560) or on
+        a Pixhawk over USB for HITL. In HITL, CopterSim sends sensor data at 250\,Hz or more and GPS at 10\,Hz or
+        more, and reads the actuator outputs at 200\,Hz or more.
+  \item \textbf{MATLAB/Simulink} is optional and is used to auto-code controllers into PX4.
+\end{itemize}
+The documentation rates SITL timing as ``Medium, limited by PC system scheduling resources'' and HITL timing as
+``High, synchronized with the real-time clock of the flight controller hardware''~\cite{rflysimdocs}, which is the
+same argument PX4 makes for SIH (Section~\ref{sec:sih}). The free edition covers single-machine SITL and HITL with
+up to 8 vehicles. Swarm simulation, UE5 rendering and CopterSim's PX4 SIH mode need the paid
+editions~\cite{rflysimdocs}, and a 2025 survey names this split as RflySim's main limitation~\cite{dimmig2025survey}.
+
+RflySim also needs a fairly strong Windows PC (Table~\ref{tab:rfly-hw}). The documentation lists ``insufficient GPU''
+as a common problem and ships reduced-graphics launchers for weaker machines, such as \texttt{SITLRunLowGPU}
+and \texttt{HITLRunLowGPU}~\cite{rflysimdocs}. This is where my laptop fell short.
+
+\begin{table}[H]
+\centering\small
+\caption{Recommended computer for RflySim~\cite{dai2025toolchain,rflysimdocs}.}
+\label{tab:rfly-hw}
+\begin{tabular}{ll}
+\toprule
+Item & Recommended \\
+\midrule
+Operating system & Windows 10 x64 (1809 or newer) \\
+CPU & Intel Core i7 8th generation or better \\
+Graphics card & NVIDIA ``GTX 2060'' (as printed) or better \\
+Memory & 16\,GB RAM \\
+Disk & 40\,GB free (paper); 80--100\,GB for a full install (documentation) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --------------------------------------------------------------------------
+\subsection{How the RflySim group does HIL}
+The group's earlier papers describe a high-fidelity HIL that works at the level of the sensor
+chips~\cite{dai2019unified,dai2019credibility}. The Pixhawk's own sensors are disconnected and an FPGA imitates
+them over SPI, I2C, UART and PWM. A real-time computer runs the vehicle model at up to 5\,kHz and the FPGA runs the
+sensor model at up to 100\,MHz. Because the flight controller reads these fake sensor chips through its own
+drivers, it needs no code changes at all. Their reason for going this far is that SIL comes ``at the expense of
+losing simulation credibility'', since the control code is not on its real hardware. Figure~\ref{fig:rfly-methods}
+shows the difference between SIL, normal HIL and FPGA-based HIL. Their test vehicle was an F450 quadcopter with a
+\textbf{Pixhawk~1}, the same family of board I used in Section~7.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rflysim_sil_hil_methods.png}
+\caption{(a) Real vehicle, (b) SIL, (c) conventional HIL and (d) FPGA-based HIL, showing which parts are real and
+which are simulated. Reproduced from Dai \textit{et al.}~\cite{dai2019unified}, Fig.~2.}
+\label{fig:rfly-methods}
+\end{figure}
+
+The everyday RflySim HIL is much simpler and needs no FPGA: the Pixhawk is plugged in over USB and CopterSim sends
+it simulated sensor messages, much like PX4's own HITL~\cite{rflysimdocs}.
+
+% --------------------------------------------------------------------------
+\subsection{The credibility method in the original paper}
+The indices in Section~\ref{sec:cred} come from Dai \textit{et al.}~\cite{dai2019credibility}. Their point is that
+older credibility measures run from 0 to infinity, so errors in different quantities cannot be compared or added.
+They map every error onto $(0,1]$ with a pass mark of 0.6, and define three kinds of index: $\eta_p$ for single
+numbers, $\eta_t$ for whole time curves and $\eta_f$ for frequency responses. They then tested an FPGA HIL model
+against real F450 flights (Table~\ref{tab:dai-results}).
+
+\begin{table}[H]
+\centering\small
+\caption{Results of Dai \textit{et al.}~\cite{dai2019credibility}: FPGA HIL against real F450 flight (as printed).}
+\label{tab:dai-results}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+Test & Compared quantity & Index \\
+\midrule
+Sensor model (motor step to 50\,\%) & accelerometer and gyroscope std, 4 cases & $\eta_p$ = 91.3--97.4\,\%; mean 94.0\,\% \\
+Pitch-channel frequency sweep & magnitude / phase & $\eta_{\text{mag}}=97.3\,\%$, $\eta_{\text{pha}}=97.6\,\%$; $\eta_f=97.63\,\%$ \\
+Hover $\rightarrow$ level flight & high-precision model & $\eta_t=94.4\,\%$ \\
+ & low-precision model & $\eta_t=73.8\,\%$ \\
+Overall & weights 0.3/0.3/0.4 & $\eta_{\text{all}}=95.36\,\%$, $\eta_{\min}=90.6\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/rflysim_cred_levelflight.png}
+\caption{Pitch response from hover to level flight: real flight against the high- and low-precision HIL models.
+The shaded band is the tolerance around the real flight. Reproduced from Dai \textit{et al.}~\cite{dai2019credibility},
+Fig.~10.}
+\label{fig:dai-level}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rflysim_cred_frequency.png}
+\caption{Pitch-channel frequency sweep: (a) input and response, (b) magnitude and (c) phase of experiment and
+simulation, and (d) coherence, with the 0.6 threshold that sets the frequency range used. Reproduced from Dai
+\textit{et al.}~\cite{dai2019credibility}, Fig.~9.}
+\label{fig:dai-freq}
+\end{figure}
+
+The level-flight test (Figure~\ref{fig:dai-level}) shows what the index is good for. The high-precision model
+stays on the real-flight curve, the low-precision one drifts to the edge of the tolerance band, and the indices
+come out at 94.4\,\% and 73.8\,\%. In the frequency sweep (Figure~\ref{fig:dai-freq}) experiment and simulation lie
+almost on top of each other. The paper has no repeated runs, no wind and no navigation metrics, and the authors
+themselves say their few tests ``may be not comprehensive and representative enough''.
+
+\paragraph{Checking the printed values.} Before using the method I recomputed the paper's numbers from its own
+equations. The single indices are right, but three combined values are not: $\eta_f$ should be 97.45\,\% (printed
+97.63\,\%), $\eta_{\text{all}}$ should be 95.59\,\% (printed 95.36\,\%), and the zero-output reference case should
+be 5.7\,\% (printed 1.75\,\%). These are small slips that do not change the paper's conclusions, but they are why I
+use its equations and not its printed totals.
+
+\paragraph{How my use differs.} Dai \textit{et al.} compare HIL with real flight on attitude signals. I use the same
+normalisation for SILS against HILS, on navigation metrics, for a fixed-wing as well as a quadrotor, and over five
+runs per condition. Since these metrics vary from run to run, I compute the indices on batch means, as the paper
+advises for random signals, and I added the spread-based tolerance (Section~\ref{sec:cred}).
+
+% --------------------------------------------------------------------------
+\subsection{RflyMAD: SIL, HIL and real flight compared}
+RflyMAD~\cite{le2023rflymad} is the largest dataset made with RflySim and the only one I found with matching SIL,
+HIL and real flights: 2566 SIL, 2566 HIL and 497 real cases with 11 simulated fault types. In SIL everything runs on
+one PC; HIL adds a Pixhawk whose own sensors are blocked (Figure~\ref{fig:rflymad-process}). Every case stores the
+PX4 ULog, the telemetry and, in simulation, ground truth at about 120\,Hz.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/rflymad_sil_hil_process.png}
+\caption{RflyMAD data collection in (a) SIL and (b) HIL. In HIL the Pixhawk's own sensors are disabled.
+Reproduced from Le \textit{et al.}~\cite{le2023rflymad}, Fig.~2.}
+\label{fig:rflymad-process}
+\end{figure}
+
+To compare the three data sources, the authors trained a classifier to detect one motor losing 15\,\% of its thrust
+in hover and tested it on real flights. Trained only on SIL data it was 63\,\% accurate, and trained only on HIL
+data 55.9\,\%. Trained on SIL and tested on HIL it reached 97\,\%. Adding 10\,\% of the real data to the SIL data
+raised real-flight accuracy to 96\,\% (98.2\,\% with domain adaptation), while a classifier trained on real data
+alone needed about half of the real training set to get there (Figure~\ref{fig:rflymad-ratio}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/rflymad_dr_ratio.png}
+\caption{Fault-detection accuracy on real flights against the fraction of the real training set used. Reproduced
+from Le \textit{et al.}~\cite{le2023rflymad}, Fig.~6.}
+\label{fig:rflymad-ratio}
+\end{figure}
+
+The part that matters for me is that SIL and HIL agreed closely with each other but were both far from real flight,
+and HIL was no better than SIL at predicting it. The dataset also contains waypoint flights, but the paper gives
+no tracking metric, so SIL--HIL agreement on navigation is still unmeasured there (gap G1). Like every other
+peer-reviewed RflySim evaluation I found, it covers multicopters only. RflySim does have a fixed-wing model, but I
+found no published fixed-wing evaluation (gap G3).
+
+% --------------------------------------------------------------------------
+\subsection{Comparison with my framework}
+\begin{table}[H]
+\centering\small
+\caption{RflySim (from its papers and documentation) compared with the framework built in this project.}
+\label{tab:rfly-cmp}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+Aspect & RflySim & This project \\
+\midrule
+Host & Windows (CopterSim, RflySim3D) + PX4 SITL in WSL & Linux; ROS~2 in Docker \\
+SIL dynamics & CopterSim models fitted to real data & Gazebo (x500, rc\_cessna) and PX4 SIH \\
+HIL & Pixhawk + CopterSim over USB; FPGA HIL as an option & PX4 SIH running on a Pixhawk~1 \\
+ROS interface & MAVROS or uXRCE-DDS & uXRCE-DDS and MAVROS \\
+Credibility measure & $\eta$ indices, HIL vs real flight & Same $\eta$ indices, SILS vs HILS \\
+Vehicles evaluated & Multicopters, swarms & Quadrotor and fixed-wing \\
+Repeated runs & Thousands of cases, for fault diagnosis & $N=5$ per condition, for navigation \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Putting my results next to these papers, a few lessons carry over to any future RflySim test:
+\begin{itemize}
+  \item \textbf{Keep the dynamics model fixed.} Gazebo and SIH gave clearly different results in my tests, and
+        Dai \textit{et al.} saw the same with two versions of one model. The fair RflySim test is the same mission
+        on the same CopterSim model in SITL and in HITL, as I did with SIH.
+  \item \textbf{Measure HIL agreement, don't assume it.} In RflyMAD, HIL was no closer to real flight than SIL, and
+        my quadrotor HILS agreed with SILS horizontally but not vertically.
+  \item \textbf{Use ground truth, not the estimate.} The autopilot's estimate under-reported the error in my tests
+        (Section~3), and RflySim logs ground truth for every run.
+  \item \textbf{Check the fixed-wing model first.} I found three faults in PX4's stock fixed-wing SIH, and
+        RflySim's fixed-wing model has no published evaluation.
+\end{itemize}
+
+% --------------------------------------------------------------------------
+\subsection{Integration design}
+The documentation covers both ROS links I use~\cite{rflysimdocs}, so the waypoint nodes, missions, metrics and
+comparison tool can be reused unchanged.
+\begin{itemize}
+  \item \textbf{MAVROS.} CopterSim runs in \texttt{Mavlink\_Full} mode (set up by the \texttt{SITLRunROS} launcher).
+        For vehicle~1 it listens on UDP port 20100 and MAVROS receives on 20101, so MAVROS is started with
+        \texttt{tgt\_system:=1} and
+        \[\texttt{fcu\_url:=udp://:20101@127.0.0.1:20100}\]
+        I already showed that MAVROS gives the same results as DDS (Table~\ref{tab:cred}).
+  \item \textbf{uXRCE-DDS.} For PX4 v1.14 and newer the agent is started with \texttt{MicroXRCEAgent udp4 -p 8888},
+        the same link my SILS framework uses.
+  \item \textbf{Networking.} WSL1 shares the Windows network stack, but WSL2 needs port mapping, so the ROS~2
+        container has to reach these ports through the WSL2 or Docker network.
+  \item \textbf{SITL to HITL.} The same nodes run against HITL, started with \texttt{HITLRun} and the Pixhawk's COM
+        port, and the batches are scored with the indices of Section~\ref{sec:cred}.
+\end{itemize}
+
+% --------------------------------------------------------------------------
+\subsection{Results: RflySim HITL in a published study}
+\label{sec:rfly-status}
+Since I could not run RflySim myself, I looked for a recent study that shows what an RflySim HITL test gives in
+practice. The clearest one I found is by Yang \textit{et al.}~\cite{yang2024interception}, from the same Beihang
+group. The numbers and the figure below are from their paper.
+
+They used a quadrotor that intercepts a balloon using only a fixed forward-looking camera. In their HITL set-up the
+Pixhawk and the onboard computer (a Jetson Xavier NX) are real, and RflySim supplies only the camera images and the
+IMU data. Each condition was run 50 times with the same random seed and scored by the circular error probable
+(CEP), the radius around the target that holds half of the miss distances. They compared steering straight from
+the camera detections with steering through a delayed Kalman filter (DKF) that makes up for the late images, at
+three filter rates (Table~\ref{tab:rfly-hitl}, Figure~\ref{fig:rfly-hitl}).
+
+\begin{table}[H]
+\centering\small
+\caption{RflySim HITL results of Yang \textit{et al.}~\cite{yang2024interception}: CEP over 50 runs per condition.}
+\label{tab:rfly-hitl}
+\begin{tabular}{>{\raggedright\arraybackslash}p{9.6cm}r}
+\toprule
+Condition & CEP (m) \\
+\midrule
+Earlier visual-servoing controller, DKF at 50\,Hz & 0.457 \\
+Their controller, no DKF & 0.408 \\
+Their controller, DKF at 10\,Hz & 0.425 \\
+Their controller, DKF at 30\,Hz & 0.423 \\
+Their controller, DKF at 50\,Hz & \textbf{0.332} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rflysim_hitl_interception.png}
+\caption{RflySim HITL statistics over 50 runs: (b) interceptor (blue) and target (orange) trajectories without and
+with the DKF; (c) and (d) box plots of the miss distance and the miss points around the target, with the CEP
+circle drawn. Reproduced from Yang \textit{et al.}~\cite{yang2024interception}, Fig.~8(b)--(d) of the arXiv version.}
+\label{fig:rfly-hitl}
+\end{figure}
+
+The DKF at 50\,Hz cut the CEP from 0.408 to 0.332\,m, about 19\,\%, and the miss points cluster visibly closer to
+the target. At 10 and 30\,Hz the filter did not help at all, which is why they chose 50\,Hz for the real flights.
+Those flights reached interception speeds of up to 21\,m/s, but they are reported as single successful runs, so the
+paper gives no number for how well HITL matched real flight.
+
+Three things here tie in with my work. Repeated runs matter: within one condition the miss distance ranges from
+under 0.1\,m to about 0.6\,m, so a single run could not tell 0.42\,m from 0.33\,m apart. Their HITL runs the real
+flight code at real rates, the same reason I ran SIH on the Pixhawk. And the agreement between setups is again not
+measured, since there is no SIL run of the same test, which is exactly the gap my credibility indices address. Their
+task is interception, not waypoint navigation, so the numbers cannot be compared with mine directly, but they are a
+useful reference for my own RflySim HITL runs later.
+
+% ==========================================================================
+
+\section{Limitations}
+Everything in this report is simulation. The wind is steady with no gusts, and the noise scaling only covers the
+IMU and the barometer. The fixed-wing wind and noise batches fly without an airspeed sensor (because of the SITL
+airspeed problem in Section~4), so they do not represent an aircraft with a working airspeed sensor in wind.
+
+Each condition has only five runs, so the spreads are rough. I read differences against the run-to-run standard
+deviation and do not treat them as significance tests. HILS used one older board (Pixhawk~1), the SIH model only,
+and a single session. The quadrotor numbers also depend on the acceptance rule (a 0.5\,m sphere held for 1\,s).
+Finally, no RflySim missions were flown, and Section~\ref{sec:rflysim} is based on published papers and the
+documentation.
+
+I also found and fixed a few bugs in the harness and the analysis along the way: a frozen SITL run that counted as
+a success (now caught by the watchdog), a MAVROS namespace mismatch, and three ground-truth alignment errors that
+only showed up with SIH. After each fix I re-ran the analysis on every batch, and no reported Gazebo metric
+changed by more than 0.01\,m.
+
+% ==========================================================================
+\section{Code and experimental outputs}
+\url{https://github.com/Pavaneswar6699/Honours_Project}\\[4pt]
+The repository has all the code, the mission files, the raw logs of every run, the result tables and figures, and
+four flight videos (two quadrotor and two fixed-wing SILS runs in Gazebo, \texttt{media/videos/}).
+
+% ==========================================================================
+\section*{Conclusion:}
+In this project I built a test framework that flies the same waypoint missions with a quadrotor and a fixed-wing
+aircraft in both SILS and HILS. It runs on PX4 v1.15.4, Gazebo, PX4 SIH and ROS~2, restarts the simulator for every
+run, and checks every run against the simulator's ground truth instead of trusting the autopilot's own estimate.
+
+The SILS campaign covered eleven conditions with five runs each. The most useful finding was that the
+autopilot's estimate consistently under-reports the navigation error; under sensor noise the quadrotor's true
+altitude error was four times what the estimate suggested. I also found that PX4's default GPS height reference
+left half of the landings in wind undetected, while with the barometer all five landings were detected. The
+MAVROS link gave the same results as DDS, which matters for both HILS and RflySim. Changing the dynamics model from
+Gazebo to SIH, on the other hand, changed the results a lot, so HILS has to be compared with SILS on the same
+model. Along the way I found and corrected three faults in PX4 v1.15.4's fixed-wing SIH, all of which are fixed
+upstream in v1.16.0.
+
+On a real Pixhawk~1, the HILS quadrotor matched SILS-SIH in mission outcome and in horizontal tracking
+($\eta=0.81$), and differed mainly in the vertical channel. The fixed-wing never took off on the board, which is a
+real SILS/HILS disagreement in the takeoff phase. Scoring the setups with Dai \textit{et al.}'s credibility indices
+taught me two things about the method itself: the choice of tolerance can decide the verdict for small, noisy
+metrics, and a continuous index has to be reported together with yes/no outcomes such as completion and landing.
+
+RflySim would not run on the laptop I had, so I studied it from its papers and documentation instead of flying
+it. The study shows that RflySim supports both of my ROS links, that its published evaluations are all multicopter
+or swarm studies, and that its own credibility paper has a few small errors in its printed combined values. The
+integration design is ready; only the flights are missing.
+
+\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}
+\textbf{Future work.}
+\begin{itemize}
+  \item Fly the missions in RflySim SITL and HITL on a capable Windows PC and score them with the same indices.
+  \item Fly the fixed-wing HILS with a launch-style takeoff.
+  \item Find the cause of the bimodal upwind fixed-wing speed and trace the land-detector behaviour.
+  \item Repeat HILS on a newer board (Pixhawk~6C).
+\end{itemize}
+\end{minipage}
+
+\begin{thebibliography}{99}\small
+\bibitem{dai2021rflysim} X.~Dai, C.~Ke, Q.~Quan, and K.-Y.~Cai, ``RFlySim: Automatic test platform for UAV autopilot systems with FPGA-based hardware-in-the-loop simulations,'' \emph{Aerospace Science and Technology}, vol.~114, Art.~106727, 2021.
+\bibitem{wang2021rflysim} S.~Wang, X.~Dai, C.~Ke, and Q.~Quan, ``RflySim: A rapid multicopter development platform for education and research based on Pixhawk and MATLAB,'' in \emph{Proc.\ ICUAS}, 2021, pp.~1587--1594.
+\bibitem{dai2025toolchain} X.~Dai, J.~Tu, and Q.~Quan, ``RflySim ToolChain: A rapid development and validation toolchain for intelligent unmanned swarm systems,'' \emph{J.\ Systems Engineering and Electronics}, vol.~36, no.~4, pp.~1077--1093, 2025.
+\bibitem{le2023rflymad} X.~Le, B.~Jin, G.~Cui, X.~Dai, and Q.~Quan, ``RflyMAD: A dataset for multicopter fault detection and health assessment,'' arXiv:2311.11340, 2023.
+\bibitem{dai2019unified} X.~Dai, C.~Ke, Q.~Quan, and K.-Y.~Cai, ``Unified simulation and test platform for control systems of unmanned vehicles,'' arXiv:1908.02704, 2019.
+\bibitem{yang2024interception} K.~Yang, C.~Bai, Z.~She, and Q.~Quan, ``High-speed interception multicopter control by image-based visual servoing,'' \emph{IEEE Trans.\ Control Systems Technology}, vol.~33, no.~1, pp.~119--135, 2025. Preprint: arXiv:2404.08296.
+\bibitem{dai2019credibility} X.~Dai, C.~Ke, Q.~Quan, and K.-Y.~Cai, ``Simulation credibility assessment methodology with FPGA-based hardware-in-the-loop platform,'' arXiv:1907.03981, 2019.
+\bibitem{shah2017airsim} S.~Shah, D.~Dey, C.~Lovett, and A.~Kapoor, ``AirSim: High-fidelity visual and physical simulation for autonomous vehicles,'' in \emph{Field and Service Robotics}, Springer, 2017, pp.~621--635.
+\bibitem{loyaga2025bridging} E.~Loyaga \emph{et al.}, ``Bridging theory and simulation: Parametric identification and validation for a multirotor UAV in PX4--Gazebo,'' \emph{Engineering Proceedings}, vol.~115, no.~1, Art.~12, 2025.
+\bibitem{park2004l1} S.~Park, J.~Deyst, and J.~How, ``A new nonlinear guidance logic for trajectory tracking,'' in \emph{Proc.\ AIAA GNC Conf.}, 2004, AIAA 2004-4900.
+\bibitem{stastny2019flying} T.~Stastny and R.~Siegwart, ``On flying backwards: Preventing run-away of small, low-speed, fixed-wing UAVs in strong winds,'' in \emph{Proc.\ IEEE/RSJ IROS}, 2019, pp.~5198--5205.
+\bibitem{sujit2014survey} P.~B.~Sujit, S.~Saripalli, and J.~B.~Sousa, ``Unmanned aerial vehicle path following: A survey and analysis of algorithms for fixed-wing unmanned aerial vehicles,'' \emph{IEEE Control Systems Magazine}, vol.~34, no.~1, pp.~42--59, 2014.
+\bibitem{nguyen2018hil} K.~D.~Nguyen and C.~Ha, ``Development of hardware-in-the-loop simulation based on Gazebo and Pixhawk for unmanned aerial vehicles,'' \emph{Int.\ J.\ Aeronautical and Space Sciences}, vol.~19, no.~1, pp.~238--249, 2018.
+\bibitem{mahony2012multirotor} R.~Mahony, V.~Kumar, and P.~Corke, ``Multirotor aerial vehicles: Modeling, estimation, and control of quadrotor,'' \emph{IEEE Robotics \& Automation Magazine}, vol.~19, no.~3, pp.~20--32, 2012.
+\bibitem{px4fwtuning} PX4 Autopilot, ``Fixed-wing Altitude/Position Controller Tuning Guide,'' \emph{PX4 Guide (v1.15)}. \url{https://docs.px4.io/v1.15/en/config_fw/position_tuning_guide_fixedwing.html}
+\bibitem{px4offboard} PX4 Autopilot, ``Offboard Mode,'' \emph{PX4 Guide (v1.15)}. \url{https://docs.px4.io/v1.15/en/flight_modes/offboard.html}
+\bibitem{px4hitl} PX4 Autopilot, ``Hardware in the Loop Simulation (HITL),'' \emph{PX4 Guide (v1.15)}. \url{https://docs.px4.io/v1.15/en/simulation/hitl.html}
+\bibitem{px4sih} PX4 Autopilot, ``Simulation-In-Hardware (SIH),'' \emph{PX4 Guide (v1.15)}. \url{https://docs.px4.io/v1.15/en/sim_sih/index.html}
+\bibitem{dimmig2025survey} C.~A.~Dimmig \emph{et al.}, ``Survey of simulators for aerial robots: An overview and in-depth systematic comparisons,'' \emph{IEEE Robotics \& Automation Magazine}, vol.~32, no.~2, pp.~153--166, 2025.
+\bibitem{rflysimdocs} RflySim, ``RflySim Toolchain Docs'' (Overview, Installation, CopterSim, Docker deployment). \url{https://rflysim.com/doc/en/}
+\end{thebibliography}
+
+\end{document}
